@@ -1,0 +1,3415 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-ui="glass">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillSwap — Glassmorphism &amp; Minimalism Knowledge Exchange</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS (GLASSMORPHISM UI + MINIMALISM UI + DARK/LIGHT)
+    ===================================================================== */
+    :root,
+    [data-theme="dark"] {
+      --bg-void: #050812;
+      --depth-grid: rgba(139, 92, 246, 0.08);
+      --orb-violet: rgba(139, 92, 246, 0.25);
+      --orb-blue: rgba(81, 136, 255, 0.22);
+      --orb-green: rgba(53, 211, 154, 0.15);
+      --plane-rail: rgba(15, 23, 44, 0.66);
+      --plane-topbar: rgba(12, 19, 37, 0.62);
+      --plane-card: rgba(20, 30, 56, 0.58);
+      --plane-card-elevated: rgba(28, 41, 74, 0.78);
+      --plane-sub: rgba(26, 38, 68, 0.54);
+      --plane-input: rgba(8, 13, 26, 0.78);
+      --rim-light: rgba(255, 255, 255, 0.15);
+      --rim-accent: rgba(139, 92, 246, 0.58);
+      --violet: #8B5CF6;
+      --violet-soft: rgba(139, 92, 246, 0.20);
+      --blue: #5188FF;
+      --blue-soft: rgba(81, 136, 255, 0.20);
+      --green: #35D39A;
+      --green-soft: rgba(53, 211, 154, 0.18);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.18);
+      --rose: #F43F5E;
+      --rose-soft: rgba(244, 63, 94, 0.18);
+      --text-primary: #F6F8FF;
+      --text-secondary: #A7B3CE;
+      --text-muted: #7482A3;
+      --shadow-glass:
+        0 24px 50px -20px rgba(0, 0, 0, 0.8),
+        0 2px 10px rgba(139, 92, 246, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      --shadow-float:
+        0 32px 64px -22px rgba(0, 0, 0, 0.88),
+        0 0 26px rgba(139, 92, 246, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    [data-theme="light"] {
+      --bg-void: #EEF2FF;
+      --depth-grid: rgba(109, 40, 217, 0.06);
+      --orb-violet: rgba(124, 58, 237, 0.18);
+      --orb-blue: rgba(37, 99, 235, 0.16);
+      --orb-green: rgba(5, 150, 105, 0.12);
+      --plane-rail: rgba(255, 255, 255, 0.74);
+      --plane-topbar: rgba(255, 255, 255, 0.70);
+      --plane-card: rgba(255, 255, 255, 0.66);
+      --plane-card-elevated: rgba(255, 255, 255, 0.88);
+      --plane-sub: rgba(241, 245, 255, 0.76);
+      --plane-input: rgba(255, 255, 255, 0.92);
+      --rim-light: rgba(15, 23, 42, 0.12);
+      --rim-accent: rgba(124, 58, 237, 0.45);
+      --violet: #7C3AED;
+      --violet-soft: rgba(124, 58, 237, 0.13);
+      --blue: #2563EB;
+      --blue-soft: rgba(37, 99, 235, 0.13);
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.13);
+      --amber: #D97706;
+      --amber-soft: rgba(217, 119, 6, 0.13);
+      --rose: #E11D48;
+      --rose-soft: rgba(225, 29, 72, 0.13);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --shadow-glass:
+        0 22px 44px -18px rgba(30, 41, 59, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --shadow-float:
+        0 30px 56px -20px rgba(79, 70, 229, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    }
+
+    /* Minimalism UI Mode Overrides: flat planes, crisp borders, no blur */
+    [data-ui="minimal"][data-theme="dark"] {
+      --bg-void: #0B0F17;
+      --plane-rail: #101622;
+      --plane-topbar: #101622;
+      --plane-card: #141B2B;
+      --plane-card-elevated: #192236;
+      --plane-sub: #182032;
+      --plane-input: #0D121D;
+      --rim-light: rgba(148, 163, 184, 0.18);
+      --rim-accent: #8B5CF6;
+      --shadow-glass: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-float: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-ui="minimal"][data-theme="light"] {
+      --bg-void: #F8FAFC;
+      --plane-rail: #FFFFFF;
+      --plane-topbar: #FFFFFF;
+      --plane-card: #FFFFFF;
+      --plane-card-elevated: #FFFFFF;
+      --plane-sub: #F1F5F9;
+      --plane-input: #F8FAFC;
+      --rim-light: #E2E8F0;
+      --rim-accent: #7C3AED;
+      --shadow-glass: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-float: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    :root {
+      --gradient-brand: linear-gradient(135deg, #8B5CF6 0%, #5188FF 100%);
+      --rail-width: 292px;
+      --radius-2xl: 26px;
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-ui="minimal"] {
+      --radius-2xl: 14px;
+      --radius-xl: 12px;
+      --radius-lg: 10px;
+      --radius-md: 8px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg-void);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: transform var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition), opacity var(--transition);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* =====================================================================
+       2. ENVIRONMENT & NAVIGATION SHELL
+    ===================================================================== */
+    .glass-stage {
+      position: relative;
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+      background-image:
+        radial-gradient(circle at 14% 16%, var(--orb-violet), transparent 42%),
+        radial-gradient(circle at 86% 14%, var(--orb-blue), transparent 44%),
+        radial-gradient(circle at 68% 88%, var(--orb-green), transparent 46%),
+        linear-gradient(to right, var(--depth-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--depth-grid) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    [data-ui="minimal"] .glass-stage {
+      background-image: none;
+    }
+
+    .glass-rail {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      bottom: 16px;
+      width: var(--rail-width);
+      background: var(--plane-rail);
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      border: 1px solid var(--rim-light);
+      border-radius: var(--radius-2xl);
+      box-shadow: var(--shadow-glass);
+      display: flex;
+      flex-direction: column;
+      padding: 20px 16px;
+      z-index: 40;
+      overflow-y: auto;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background var(--transition), border-color var(--transition);
+    }
+
+    [data-ui="minimal"] .glass-rail {
+      top: 0;
+      left: 0;
+      bottom: 0;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-radius: 0;
+      border-top: none;
+      border-bottom: none;
+      border-left: none;
+    }
+
+    .brand-slab {
+      padding: 16px;
+      border-radius: var(--radius-xl);
+      background: var(--plane-sub);
+      border: 1px solid var(--rim-light);
+      margin-bottom: 18px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-prism {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--gradient-brand);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 26px -8px rgba(139, 92, 246, 0.75);
+      flex-shrink: 0;
+    }
+
+    [data-ui="minimal"] .brand-prism {
+      border-radius: 10px;
+      box-shadow: none;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mode {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-top: 2px;
+    }
+
+    .brand-tag {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 11px;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--violet);
+      margin-top: 3px;
+    }
+
+    .roll-pill {
+      margin-top: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--violet-soft);
+      border: 1px solid var(--rim-accent);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
+
+    .rail-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 13.5px;
+      text-align: left;
+      border: 1px solid transparent;
+    }
+
+    .rail-item:hover {
+      background: var(--plane-sub);
+      color: var(--text-primary);
+      border-color: var(--rim-light);
+    }
+
+    [data-ui="glass"] .rail-item:hover {
+      transform: translateX(3px);
+    }
+
+    .rail-item.active {
+      background: linear-gradient(125deg, var(--violet-soft), var(--blue-soft));
+      color: var(--text-primary);
+      border-color: var(--rim-accent);
+    }
+
+    [data-ui="glass"] .rail-item.active {
+      box-shadow: 0 10px 22px -12px rgba(139, 92, 246, 0.7);
+      transform: translateX(4px);
+    }
+
+    [data-ui="minimal"] .rail-item.active {
+      background: var(--violet-soft);
+      box-shadow: none;
+    }
+
+    .rail-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rail-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--plane-sub);
+      border: 1px solid var(--rim-light);
+      color: var(--text-secondary);
+    }
+
+    .rail-item.active .rail-count {
+      background: var(--violet);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .rail-footer {
+      border-top: 1px solid var(--rim-light);
+      padding-top: 14px;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .glass-workspace {
+      margin-left: calc(var(--rail-width) + 34px);
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 24px 36px 0;
+    }
+
+    [data-ui="minimal"] .glass-workspace {
+      margin-left: var(--rail-width);
+      padding: 20px 28px 36px;
+    }
+
+    .glass-topbar {
+      position: sticky;
+      top: 16px;
+      z-index: 30;
+      background: var(--plane-topbar);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--rim-light);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-glass);
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    [data-ui="minimal"] .glass-topbar {
+      top: 12px;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-rail-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--plane-sub);
+      border: 1px solid var(--rim-light);
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .topbar-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .topbar-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mode-switch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-md);
+      background: var(--violet-soft);
+      border: 1px solid var(--rim-accent);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .mode-switch-pill:hover {
+      background: var(--plane-card-elevated);
+      transform: translateY(-1px);
+    }
+
+    .student-picker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--plane-sub);
+      border: 1px solid var(--rim-light);
+      border-radius: var(--radius-md);
+      padding: 5px 12px 5px 6px;
+    }
+
+    /* =====================================================================
+       3. REAL PHOTO PORTRAITS
+    ===================================================================== */
+    .photo-ring {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 2px solid var(--violet);
+      background: var(--plane-card);
+      flex-shrink: 0;
+    }
+
+    [data-ui="minimal"] .photo-ring {
+      border-radius: 8px;
+      border-width: 1.5px;
+    }
+
+    .photo-hero {
+      width: 66px;
+      height: 66px;
+      border-radius: 18px;
+      object-fit: cover;
+      object-position: center top;
+      border: 2px solid var(--violet);
+      box-shadow: var(--shadow-glass);
+      background: var(--plane-card);
+      flex-shrink: 0;
+    }
+
+    [data-ui="minimal"] .photo-hero {
+      border-radius: 10px;
+      box-shadow: none;
+    }
+
+    .photo-mini {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 1.5px solid var(--rim-accent);
+      background: var(--plane-card);
+      flex-shrink: 0;
+    }
+
+    [data-ui="minimal"] .photo-mini {
+      border-radius: 6px;
+    }
+
+    select, input[type="text"], input[type="number"], input[type="datetime-local"], textarea {
+      background: var(--plane-input);
+      border: 1px solid var(--rim-light);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      padding: 10px 13px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .student-picker select {
+      background: transparent;
+      border: none;
+      padding: 4px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--violet);
+      box-shadow: 0 0 0 3px var(--violet-soft);
+    }
+
+    .glass-canvas {
+      padding-top: 24px;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+    }
+
+    .rail-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.65);
+      backdrop-filter: blur(5px);
+      z-index: 35;
+    }
+
+    .rail-backdrop.open {
+      display: block;
+    }
+
+    /* =====================================================================
+       4. NUMBER + BAR CREDIT GAUGES & ORBITS
+    ===================================================================== */
+    @keyframes energyStream {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes gyroSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes levitate {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes waveBar {
+      0%, 100% { transform: scaleY(0.5); opacity: 0.72; }
+      50% { transform: scaleY(1.15); opacity: 1; }
+    }
+
+    .credit-gauge {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 176px;
+    }
+
+    .credit-gauge-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .credit-num-val {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--green);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .credit-track {
+      height: 11px;
+      width: 100%;
+      border-radius: 999px;
+      background: var(--plane-input);
+      border: 1px solid var(--rim-light);
+      overflow: hidden;
+    }
+
+    [data-ui="glass"] .credit-track {
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.35);
+    }
+
+    .credit-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--violet), var(--blue), var(--green));
+      background-size: 200% 200%;
+      animation: energyStream 3.5s ease infinite;
+      transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-ui="minimal"] .credit-fill {
+      animation: none;
+      background: var(--gradient-brand);
+    }
+
+    .glass-orbit-wrap {
+      position: relative;
+      width: 152px;
+      height: 152px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-float);
+    }
+
+    [data-ui="glass"] .glass-orbit-wrap {
+      animation: levitate 4.4s ease-in-out infinite;
+    }
+
+    [data-ui="minimal"] .glass-orbit-wrap {
+      box-shadow: none;
+    }
+
+    .glass-orbit-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+    }
+
+    [data-ui="glass"] .glass-orbit-ring {
+      animation: gyroSpin 20s linear infinite;
+    }
+
+    .glass-orbit-hub {
+      position: relative;
+      z-index: 2;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: var(--plane-card-elevated);
+      border: 1px solid var(--rim-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .wave-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 20px;
+    }
+
+    .wave-bar {
+      width: 5px;
+      border-radius: 999px;
+      background: var(--gradient-brand);
+    }
+
+    [data-ui="glass"] .wave-bar {
+      animation: waveBar 1.45s ease-in-out infinite;
+    }
+
+    .wave-bar:nth-child(1) { height: 42%; animation-delay: 0s; }
+    .wave-bar:nth-child(2) { height: 78%; animation-delay: 0.18s; }
+    .wave-bar:nth-child(3) { height: 100%; animation-delay: 0.36s; }
+    .wave-bar:nth-child(4) { height: 64%; animation-delay: 0.54s; }
+    .wave-bar:nth-child(5) { height: 88%; animation-delay: 0.72s; }
+
+    /* =====================================================================
+       5. PLANES, BUTTONS, BADGES & TOASTS
+    ===================================================================== */
+    .glass-plane {
+      background: var(--plane-card);
+      backdrop-filter: blur(20px) saturate(155%);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
+      border: 1px solid var(--rim-light);
+      border-radius: var(--radius-2xl);
+      padding: 24px;
+      box-shadow: var(--shadow-glass);
+      transition: transform var(--transition), border-color var(--transition), background var(--transition), box-shadow var(--transition);
+    }
+
+    [data-ui="minimal"] .glass-plane {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      padding: 20px;
+    }
+
+    [data-ui="glass"] .glass-plane:hover {
+      border-color: var(--rim-accent);
+      box-shadow: var(--shadow-float);
+    }
+
+    .glass-subplane {
+      background: var(--plane-sub);
+      border: 1px solid var(--rim-light);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    [data-ui="glass"] .glass-subplane:hover {
+      transform: translateY(-2px);
+      border-color: var(--rim-accent);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .section-h2 {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+
+    .section-p {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin: 4px 0 0;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+
+    [data-ui="minimal"] .grid-2,
+    [data-ui="minimal"] .grid-3,
+    [data-ui="minimal"] .grid-4 {
+      gap: 16px;
+    }
+
+    .depth-metric {
+      background: var(--plane-card);
+      border: 1px solid var(--rim-light);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-glass);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    [data-ui="glass"] .depth-metric:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-float);
+    }
+
+    .depth-metric::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: var(--gradient-brand);
+    }
+
+    .metric-eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .metric-big-num {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .metric-note {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      background: var(--gradient-brand);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    [data-ui="glass"] .btn-primary {
+      box-shadow: 0 12px 24px -10px rgba(139, 92, 246, 0.78);
+    }
+
+    [data-ui="glass"] .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 28px -10px rgba(81, 136, 255, 0.72);
+    }
+
+    [data-ui="minimal"] .btn-primary:hover:not(:disabled) {
+      opacity: 0.92;
+    }
+
+    .btn-secondary {
+      background: var(--plane-sub);
+      border: 1px solid var(--rim-light);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 12.5px;
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--rim-accent);
+      background: var(--plane-card-elevated);
+    }
+
+    .btn-danger {
+      background: var(--rose-soft);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: var(--rose);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 8px 13px;
+      border-radius: var(--radius-md);
+    }
+
+    .btn-success {
+      background: var(--green-soft);
+      border: 1px solid rgba(53, 211, 154, 0.45);
+      color: var(--green);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 8px 13px;
+      border-radius: var(--radius-md);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-violet { background: var(--violet-soft); color: var(--violet); border: 1px solid rgba(139, 92, 246, 0.35); }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(81, 136, 255, 0.35); }
+    .badge-green { background: var(--green-soft); color: var(--green); border: 1px solid rgba(53, 211, 154, 0.35); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.35); }
+    .badge-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid rgba(244, 63, 94, 0.35); }
+
+    .toast-stack {
+      position: fixed;
+      top: 90px;
+      right: 28px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 400px;
+      width: calc(100% - 56px);
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      padding: 13px 16px;
+      border-radius: var(--radius-lg);
+      background: var(--plane-card-elevated);
+      border: 1px solid var(--rim-light);
+      box-shadow: var(--shadow-float);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .toast.success { border-left: 4px solid var(--green); }
+    .toast.error { border-left: 4px solid var(--rose); }
+    .toast.info { border-left: 4px solid var(--blue); }
+
+    /* =====================================================================
+       6. HERO, OFFER CARDS, ROSTER & TABLES
+    ===================================================================== */
+    .glass-hero {
+      background: linear-gradient(125deg, var(--violet-soft), var(--blue-soft) 58%, var(--plane-card));
+      border: 1px solid var(--rim-accent);
+      border-radius: var(--radius-2xl);
+      padding: 28px;
+      box-shadow: var(--shadow-float);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    [data-ui="minimal"] .glass-hero {
+      background: var(--plane-card);
+      border-color: var(--rim-light);
+      box-shadow: var(--shadow-glass);
+      padding: 22px;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.2fr;
+      gap: 14px;
+    }
+
+    .glass-offer-card {
+      background: var(--plane-card);
+      border: 1px solid var(--rim-light);
+      border-radius: var(--radius-2xl);
+      padding: 22px;
+      box-shadow: var(--shadow-glass);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform var(--transition), border-color var(--transition), background var(--transition), box-shadow var(--transition);
+    }
+
+    [data-ui="glass"] .glass-offer-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--rim-accent);
+      background: var(--plane-card-elevated);
+      box-shadow: var(--shadow-float);
+    }
+
+    [data-ui="minimal"] .glass-offer-card:hover {
+      border-color: var(--rim-accent);
+    }
+
+    .slot-chip {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--blue-soft);
+      border: 1px solid rgba(81, 136, 255, 0.3);
+      color: var(--text-primary);
+      margin: 4px 6px 0 0;
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 14px;
+    }
+
+    .student-tile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: var(--radius-lg);
+      background: var(--plane-sub);
+      border: 1px solid var(--rim-light);
+      text-align: left;
+      width: 100%;
+    }
+
+    [data-ui="glass"] .student-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--rim-accent);
+    }
+
+    .student-tile.active {
+      border-color: var(--rim-accent);
+      background: linear-gradient(135deg, var(--violet-soft), var(--blue-soft));
+    }
+
+    [data-ui="minimal"] .student-tile.active {
+      background: var(--violet-soft);
+    }
+
+    .table-plane {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--rim-light);
+      background: var(--plane-sub);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--rim-light);
+      white-space: nowrap;
+    }
+
+    th {
+      background: var(--plane-card);
+      color: var(--text-secondary);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .star-row {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .star-btn {
+      font-size: 18px;
+      line-height: 1;
+      color: var(--text-muted);
+      padding: 2px;
+    }
+
+    .star-btn.active { color: var(--amber); }
+
+    .slot-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .slot-row input { flex: 1; }
+
+    .empty-plane {
+      text-align: center;
+      padding: 40px 24px;
+      color: var(--text-secondary);
+      background: var(--plane-sub);
+      border: 1px dashed var(--rim-light);
+      border-radius: var(--radius-xl);
+    }
+
+    /* =====================================================================
+       7. RESPONSIVE BREAKPOINTS
+    ===================================================================== */
+    @media (max-width: 1120px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filter-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .glass-rail {
+        top: 0;
+        left: 0;
+        bottom: 0;
+        border-radius: 0 var(--radius-2xl) var(--radius-2xl) 0;
+        transform: translateX(-112%);
+      }
+      .glass-rail.open {
+        transform: translateX(0);
+      }
+      .glass-workspace,
+      [data-ui="minimal"] .glass-workspace {
+        margin-left: 0;
+        padding: 12px 14px 28px;
+      }
+      .mobile-rail-btn {
+        display: inline-flex;
+      }
+      .glass-topbar {
+        top: 10px;
+        padding: 12px 16px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .grid-2, .grid-3, .grid-4, .filter-grid {
+        grid-template-columns: 1fr;
+      }
+      .topbar-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="rail-backdrop" id="railBackdrop" onclick="toggleRail(false)"></div>
+
+  <div class="glass-stage">
+    <!-- NAVIGATION RAIL -->
+    <aside class="glass-rail" id="glassRail" aria-label="Navigation Rail">
+      <div class="brand-slab">
+        <div class="brand-row">
+          <div class="brand-prism" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17L17 7" />
+              <path d="M7 7h10v10" />
+              <circle cx="6.5" cy="17.5" r="2.5" fill="rgba(255,255,255,0.25)" />
+              <circle cx="17.5" cy="6.5" r="2.5" fill="rgba(255,255,255,0.25)" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">SkillSwap</div>
+            <div class="brand-mode" id="railModeLabel">Glassmorphism UI</div>
+          </div>
+        </div>
+        <div class="brand-tag">Teach What You Know. Learn What You Love.</div>
+        <div class="brand-sub">Your Skills Have Value.</div>
+        <div class="roll-pill" id="railRollPill">Roll No: 2601040084</div>
+      </div>
+
+      <nav class="rail-nav" id="railNav">
+        <button class="rail-item active" data-route="dashboard" onclick="navigateTo('dashboard')">
+          <span class="rail-item-left"><span>&#9672;</span><span>Dashboard</span></span>
+          <span class="rail-count" id="countMembers">10</span>
+        </button>
+        <button class="rail-item" data-route="marketplace" onclick="navigateTo('marketplace')">
+          <span class="rail-item-left"><span>&#10070;</span><span>Skill Marketplace</span></span>
+          <span class="rail-count" id="countOffers">0</span>
+        </button>
+        <button class="rail-item" data-route="wallet" onclick="navigateTo('wallet')">
+          <span class="rail-item-left"><span>&#9678;</span><span>Credit Wallet</span></span>
+          <span class="rail-count" id="countWallet">10 cr</span>
+        </button>
+        <button class="rail-item" data-route="sessions" onclick="navigateTo('sessions')">
+          <span class="rail-item-left"><span>&#9719;</span><span>My Sessions</span></span>
+          <span class="rail-count" id="countSessions">0</span>
+        </button>
+        <button class="rail-item" data-route="mentor" onclick="navigateTo('mentor')">
+          <span class="rail-item-left"><span>&#10022;</span><span>Mentor Desk</span></span>
+          <span class="rail-count" id="countMentor">0</span>
+        </button>
+      </nav>
+
+      <div class="rail-footer">
+        <button class="btn-primary" onclick="toggleUIMode()" id="railUiModeBtn">Switch to Minimalism UI</button>
+        <button class="btn-secondary" onclick="toggleTheme()" id="themeToggleBtn">Light Color Mode</button>
+        <button class="btn-secondary" onclick="exportLedgerCSV()">Export Ledger CSV</button>
+        <button class="btn-danger" onclick="confirmResetDemo()">Reset Demo Data</button>
+      </div>
+    </aside>
+
+    <!-- WORKSPACE -->
+    <div class="glass-workspace">
+      <header class="glass-topbar">
+        <div class="topbar-left">
+          <button class="mobile-rail-btn" id="mobileRailBtn" onclick="toggleRail()" aria-label="Toggle navigation rail">&#9776;</button>
+          <div>
+            <div class="topbar-title" id="topbarTitle">Dashboard</div>
+            <div class="topbar-sub" id="topbarSub">Roll 2601040084 · Peer Skill &amp; Time-Credit Platform</div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="mode-switch-pill" id="topbarUiModeBtn" onclick="toggleUIMode()" title="Toggle between Glassmorphism UI and Minimalism UI">
+            <span id="uiModeBadgeText">UI: Glassmorphism</span>
+          </button>
+
+          <div class="student-picker">
+            <img id="topbarAvatar" class="photo-ring" src="" alt="Active student portrait" />
+            <select id="studentSwitcher" onchange="switchMember(this.value)" aria-label="Switch active student"></select>
+          </div>
+          <div class="credit-gauge" id="topbarCreditGauge"></div>
+        </div>
+      </header>
+
+      <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+      <main class="glass-canvas" id="glassCanvas"></main>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       SKILLSWAP ENGINE — GLASSMORPHISM DEFAULT + MINIMALISM TOGGLE + REAL PHOTOS
+       Credits always show both numeric values and bars; no depth slider.
+       Roll Number: 2601040084
+    ===================================================================== */
+    const ROLL_NUMBER = "2601040084";
+    const STORAGE_KEY = "skillswap_glass_minimal_2601040084_v1";
+    const STARTING_CREDITS = 10;
+    const MAX_CREDIT_SCALE = 15;
+    const MAX_ACTIVE_BOOKINGS = 3;
+    const MIN_CREDIT_COST = 1;
+    const MAX_CREDIT_COST = 5;
+    const HOUR_MS = 60 * 60 * 1000;
+    const MIN_MS = 60 * 1000;
+    const SEVEN_DAYS_MS = 7 * 24 * HOUR_MS;
+
+    const REAL_PHOTOS = {
+      male1: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=240&q=80",
+      male2: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=240&q=80",
+      male3: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=240&q=80",
+      male4: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=240&q=80",
+      male5: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=240&q=80",
+      female1: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=240&q=80",
+      female2: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=240&q=80",
+      female3: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=240&q=80",
+      female4: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=240&q=80",
+      female5: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=240&q=80"
+    };
+
+    const CATEGORIES = [
+      "Programming",
+      "Web Development",
+      "Design",
+      "Communication",
+      "Languages",
+      "Business",
+      "Photography",
+      "Music",
+      "Academic Subjects",
+      "Video Editing"
+    ];
+
+    const LEVELS = ["Beginner", "Intermediate", "Advanced"];
+    const DURATIONS = [30, 60];
+
+    let appState = {
+      rollNumber: ROLL_NUMBER,
+      theme: "dark",
+      uiMode: "glass", // "glass" (default Glassmorphism UI) | "minimal" (Minimalism UI)
+      activeRoute: "dashboard",
+      currentMemberId: "mem_ruturaj",
+      bookingSequence: 12,
+      lastBookingConfirmation: null,
+      marketplaceFilters: {
+        search: "",
+        category: "All",
+        level: "All",
+        sortBy: "rating_desc",
+        selectedOfferId: "off_1"
+      },
+      draftRatings: {},
+      members: [],
+      offers: [],
+      bookings: [],
+      ledger: [],
+      ratings: []
+    };
+
+    /* ---------------------------------------------------------------------
+       UTILITIES & CREDIT GAUGES (NUMBER + BAR)
+    --------------------------------------------------------------------- */
+    function escapeHTML(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function generateId(prefix) {
+      return `${prefix}_${Math.random().toString(36).slice(2, 7)}_${Date.now().toString(36).slice(-4)}`;
+    }
+
+    function nextBookingId() {
+      appState.bookingSequence += 1;
+      const year = new Date().getFullYear();
+      return `SS-${year}-${String(appState.bookingSequence).padStart(6, "0")}`;
+    }
+
+    function formatDate(iso) {
+      return new Date(iso).toLocaleDateString("en-IN", {
+        weekday: "short",
+        day: "2-digit",
+        month: "short"
+      });
+    }
+
+    function formatTime(iso) {
+      return new Date(iso).toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function formatDateTime(iso) {
+      return `${formatDate(iso)} · ${formatTime(iso)}`;
+    }
+
+    function renderCreditGauge(value, scaleMax = MAX_CREDIT_SCALE, label = "Credits", unit = "cr", colorVar = null) {
+      const num = Number(value) || 0;
+      const clamped = Math.max(0, num);
+      const pct = Math.min(100, Math.max(num > 0 ? 10 : 0, Math.round((clamped / Math.max(1, scaleMax)) * 100)));
+      const fillStyle = colorVar
+        ? `width:${pct}%;background:${colorVar};animation:none;`
+        : `width:${pct}%;`;
+      const textColor = colorVar || "var(--green)";
+      return `
+        <div class="credit-gauge" title="${escapeHTML(label)}: ${num} ${escapeHTML(unit)}">
+          <div class="credit-gauge-meta">
+            <span>${escapeHTML(label)}</span>
+            <span class="credit-num-val" style="color:${textColor};">${num} ${escapeHTML(unit)}</span>
+          </div>
+          <div class="credit-track">
+            <div class="credit-fill" style="${fillStyle}"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function showToast(message, type = "info") {
+      const stack = document.getElementById("toastStack");
+      if (!stack) return;
+      const el = document.createElement("div");
+      el.className = `toast ${type}`;
+      el.innerHTML = `
+        <div>${escapeHTML(message)}</div>
+        <button aria-label="Close toast" style="font-size:14px;opacity:0.75;">&times;</button>
+      `;
+      const remove = () => {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      };
+      el.querySelector("button").addEventListener("click", remove);
+      stack.appendChild(el);
+      setTimeout(remove, 4600);
+    }
+
+    /* ---------------------------------------------------------------------
+       SEED DATA WITH ALL 10 REQUIRED STUDENTS & REAL PHOTOGRAPHS
+    --------------------------------------------------------------------- */
+    function createSeedState(nowMs = Date.now()) {
+      const futureSlot = (daysAhead, hour, minute = 0) => {
+        const d = new Date(nowMs);
+        d.setDate(d.getDate() + daysAhead);
+        d.setHours(hour, minute, 0, 0);
+        if (d.getTime() <= nowMs + 25 * MIN_MS) {
+          d.setTime(nowMs + 2 * HOUR_MS + daysAhead * 5 * HOUR_MS);
+        }
+        const maxMs = nowMs + SEVEN_DAYS_MS - 90 * MIN_MS;
+        if (d.getTime() > maxMs) d.setTime(maxMs);
+        return d.toISOString();
+      };
+
+      const members = [
+        {
+          id: "mem_ruturaj",
+          name: "Ruturaj",
+          photoUrl: REAL_PHOTOS.male1,
+          tagline: "Systems & Full-Stack Builder · Exploring Design & Music",
+          teachSkills: ["Python", "Data Structures", "APIs"],
+          wantSkills: ["UI/UX Design", "Guitar", "Public Speaking"],
+          interests: ["Hackathons", "Open Source", "Systems"],
+          streakDays: 7
+        },
+        {
+          id: "mem_shivam",
+          name: "Shivam",
+          photoUrl: REAL_PHOTOS.male2,
+          tagline: "Backend Engineer & Cloud Enthusiast",
+          teachSkills: ["Node.js", "SQL & Databases", "Docker"],
+          wantSkills: ["Photography", "Pitching", "German"],
+          interests: ["Distributed Systems", "Chess", "Sci-Fi"],
+          streakDays: 5
+        },
+        {
+          id: "mem_aditya",
+          name: "Aditya",
+          photoUrl: REAL_PHOTOS.male3,
+          tagline: "Frontend & Interactive UI Craftsman",
+          teachSkills: ["React & TypeScript", "CSS Grid & Motion", "Accessibility"],
+          wantSkills: ["Video Editing", "Guitar", "Linear Algebra"],
+          interests: ["Micro-Interactions", "Design Systems", "Running"],
+          streakDays: 8
+        },
+        {
+          id: "mem_chinmay",
+          name: "Chinmay",
+          photoUrl: REAL_PHOTOS.male4,
+          tagline: "Algorithmic Thinker & Math Mentor",
+          teachSkills: ["Discrete Math", "C++ STL", "Problem Solving"],
+          wantSkills: ["Figma", "Video Editing", "Speaking"],
+          interests: ["Competitive Coding", "Puzzles", "Astronomy"],
+          streakDays: 6
+        },
+        {
+          id: "mem_pranjal",
+          name: "Pranjal",
+          photoUrl: REAL_PHOTOS.female1,
+          tagline: "Product Designer & Visual Storyteller",
+          teachSkills: ["Figma Auto-Layout", "Wireframing", "UX Research"],
+          wantSkills: ["Python", "Business Strategy", "Photography"],
+          interests: ["Brand Identity", "Sketching", "Cafes"],
+          streakDays: 9
+        },
+        {
+          id: "mem_gayatri",
+          name: "Gayatri",
+          photoUrl: REAL_PHOTOS.female2,
+          tagline: "Languages, Rhetoric & Academic Mentor",
+          teachSkills: ["Conversational German", "Academic Writing", "Speaking"],
+          wantSkills: ["Web Development", "Figma", "Music"],
+          interests: ["Linguistics", "Debates", "Books"],
+          streakDays: 4
+        },
+        {
+          id: "mem_gaurav",
+          name: "Gaurav",
+          photoUrl: REAL_PHOTOS.male5,
+          tagline: "Startup Fellow & Growth Strategist",
+          teachSkills: ["Product Pitching", "Market Sizing", "Roadmaps"],
+          wantSkills: ["SQL", "Video Editing", "Photography"],
+          interests: ["Startups", "Case Studies", "Podcasts"],
+          streakDays: 5
+        },
+        {
+          id: "mem_shrawani",
+          name: "Shrawani",
+          photoUrl: REAL_PHOTOS.female3,
+          tagline: "Visual Artist & Street Photographer",
+          teachSkills: ["Street Photography", "Color Grading", "Composition"],
+          wantSkills: ["React", "Business", "German"],
+          interests: ["Golden Hour", "Film Grain", "Exhibitions"],
+          streakDays: 6
+        },
+        {
+          id: "mem_jagruti",
+          name: "Jagruti",
+          photoUrl: REAL_PHOTOS.female4,
+          tagline: "Acoustic Musician & Rhythm Coach",
+          teachSkills: ["Acoustic Guitar", "Chord Theory", "Ear Training"],
+          wantSkills: ["Python", "Design Critique", "Speaking"],
+          interests: ["Indie Folk", "Songwriting", "Live Sessions"],
+          streakDays: 7
+        },
+        {
+          id: "mem_shrawan",
+          name: "Shrawan",
+          photoUrl: REAL_PHOTOS.female5,
+          tagline: "Cinematic Video Editor & Sound Designer",
+          teachSkills: ["Video Editing", "Story Pacing", "Sound Design"],
+          wantSkills: ["Data Structures", "Figma", "Business"],
+          interests: ["Short Films", "Foley Audio", "Cinema"],
+          streakDays: 4
+        }
+      ];
+
+      const rawOffers = [
+        {
+          id: "off_1",
+          title: "Python Problem Solving & Clean Functions",
+          mentorId: "mem_ruturaj",
+          category: "Programming",
+          level: "Beginner",
+          durationMinutes: 60,
+          creditCost: 3,
+          description: "Practical walkthrough of lists, dicts, edge cases, and writing readable Python code.",
+          slotTimes: [futureSlot(0, 18, 0), futureSlot(1, 16, 0), futureSlot(3, 17, 0)]
+        },
+        {
+          id: "off_2",
+          title: "Figma Auto-Layout & Component Variants",
+          mentorId: "mem_pranjal",
+          category: "Design",
+          level: "Intermediate",
+          durationMinutes: 60,
+          creditCost: 4,
+          description: "Build clean components, responsive constraints, and reusable variants in Figma.",
+          slotTimes: [futureSlot(0, 19, 0), futureSlot(2, 15, 0), futureSlot(4, 11, 0)]
+        },
+        {
+          id: "off_3",
+          title: "Conversational German A1 Survival Kit",
+          mentorId: "mem_gayatri",
+          category: "Languages",
+          level: "Beginner",
+          durationMinutes: 30,
+          creditCost: 2,
+          description: "Practice everyday introductions, directions, and pronunciation with live feedback.",
+          slotTimes: [futureSlot(1, 10, 30), futureSlot(2, 18, 0), futureSlot(5, 16, 0)]
+        },
+        {
+          id: "off_4",
+          title: "Cinematic Cuts & Pacing in Video Editing",
+          mentorId: "mem_shrawan",
+          category: "Video Editing",
+          level: "Intermediate",
+          durationMinutes: 60,
+          creditCost: 3,
+          description: "Turn raw footage into tight stories using J/L cuts, sound design, and pacing.",
+          slotTimes: [futureSlot(1, 17, 30), futureSlot(3, 14, 0), futureSlot(6, 15, 0)]
+        },
+        {
+          id: "off_5",
+          title: "Modern CSS Grid & Responsive Layouts",
+          mentorId: "mem_aditya",
+          category: "Web Development",
+          level: "Beginner",
+          durationMinutes: 30,
+          creditCost: 2,
+          description: "Craft fluid grids, depth planes, surface layers, and responsive views.",
+          slotTimes: [futureSlot(1, 14, 0), futureSlot(3, 11, 0)]
+        },
+        {
+          id: "off_6",
+          title: "Composition & Light in Street Photography",
+          mentorId: "mem_shrawani",
+          category: "Photography",
+          level: "Beginner",
+          durationMinutes: 60,
+          creditCost: 2,
+          description: "Spot leading lines, silhouettes, and natural light ratios for candid shots.",
+          slotTimes: [futureSlot(2, 16, 30), futureSlot(4, 17, 0)]
+        },
+        {
+          id: "off_7",
+          title: "First 5 Acoustic Guitar Chords & Rhythm",
+          mentorId: "mem_jagruti",
+          category: "Music",
+          level: "Beginner",
+          durationMinutes: 30,
+          creditCost: 1,
+          description: "Smooth chord switches and steady strumming patterns for beginners.",
+          slotTimes: [futureSlot(1, 19, 0), futureSlot(4, 16, 0)]
+        },
+        {
+          id: "off_8",
+          title: "Structuring a 3-Minute Product Pitch",
+          mentorId: "mem_gaurav",
+          category: "Business",
+          level: "Intermediate",
+          durationMinutes: 30,
+          creditCost: 2,
+          description: "Frame problem, insight, live demo, and impact crisply for demo days.",
+          slotTimes: [futureSlot(2, 11, 30), futureSlot(5, 14, 30)]
+        },
+        {
+          id: "off_9",
+          title: "Discrete Math & Graph Intuition",
+          mentorId: "mem_chinmay",
+          category: "Academic Subjects",
+          level: "Intermediate",
+          durationMinutes: 60,
+          creditCost: 4,
+          description: "Build strong intuition for combinatorics, graphs, and recursion trees.",
+          slotTimes: [futureSlot(2, 19, 30), futureSlot(5, 10, 0)]
+        },
+        {
+          id: "off_10",
+          title: "Clear Technical Explanations & Live Demos",
+          mentorId: "mem_gayatri",
+          category: "Communication",
+          level: "Beginner",
+          durationMinutes: 30,
+          creditCost: 1,
+          description: "Explain technical trade-offs clearly and calmly during reviews and interviews.",
+          slotTimes: [futureSlot(3, 16, 0), futureSlot(6, 11, 0)]
+        },
+        {
+          id: "off_11",
+          title: "Backend APIs, SQL Joins & Indexing",
+          mentorId: "mem_shivam",
+          category: "Programming",
+          level: "Advanced",
+          durationMinutes: 60,
+          creditCost: 5,
+          description: "Design clean endpoints, relational joins, and index strategies for speed.",
+          slotTimes: [futureSlot(4, 18, 30), futureSlot(6, 16, 30)]
+        },
+        {
+          id: "off_12",
+          title: "Design Critique & Case Study Polish",
+          mentorId: "mem_pranjal",
+          category: "Design",
+          level: "Advanced",
+          durationMinutes: 60,
+          creditCost: 5,
+          description: "Sharpen case study structure, visual hierarchy, and decision storytelling.",
+          slotTimes: [futureSlot(5, 17, 0)]
+        },
+        {
+          id: "off_13",
+          title: "React State Architecture & Hooks",
+          mentorId: "mem_aditya",
+          category: "Web Development",
+          level: "Intermediate",
+          durationMinutes: 60,
+          creditCost: 3,
+          description: "Avoid stale state bugs, derive clean views, and organize interactive UI state.",
+          slotTimes: [futureSlot(3, 18, 30)]
+        }
+      ];
+
+      const memberMap = Object.fromEntries(members.map((m) => [m.id, m]));
+      const offers = [];
+      const bookings = [];
+      const ledger = [];
+      const ratings = [];
+
+      rawOffers.forEach((raw, idx) => {
+        const mentor = memberMap[raw.mentorId];
+        const slots = raw.slotTimes.map((startIso, sIdx) => {
+          const startMs = new Date(startIso).getTime();
+          const endIso = new Date(startMs + raw.durationMinutes * MIN_MS).toISOString();
+          const preBookThis = raw.id === "off_12" && sIdx === 0;
+          const bId = preBookThis ? "SS-2026-000001" : null;
+
+          if (preBookThis) {
+            bookings.push({
+              id: bId,
+              offerId: raw.id,
+              slotId: `${raw.id}_slot_${sIdx + 1}`,
+              skillTitle: raw.title,
+              category: raw.category,
+              mentorId: raw.mentorId,
+              mentorName: mentor.name,
+              learnerId: "mem_ruturaj",
+              learnerName: "Ruturaj",
+              startAt: startIso,
+              endAt: endIso,
+              durationMinutes: raw.durationMinutes,
+              creditCost: raw.creditCost,
+              status: "Booked",
+              createdAt: new Date(nowMs - 2 * HOUR_MS).toISOString(),
+              cancelledAt: null,
+              completedAt: null,
+              refundAmount: 0,
+              rating: null
+            });
+
+            ledger.push({
+              id: `txn_seed_${idx}_${sIdx}`,
+              memberId: "mem_ruturaj",
+              type: "booking",
+              amount: -raw.creditCost,
+              dateTime: new Date(nowMs - 2 * HOUR_MS).toISOString(),
+              bookingId: bId,
+              offerId: raw.id,
+              description: `Booked "${raw.title}" with ${mentor.name}`
+            });
+          }
+
+          return {
+            id: `${raw.id}_slot_${sIdx + 1}`,
+            offerId: raw.id,
+            startAt: startIso,
+            endAt: endIso,
+            isBooked: preBookThis,
+            bookedByMemberId: preBookThis ? "mem_ruturaj" : null,
+            bookingId: bId
+          };
+        });
+
+        let initialRating = null;
+        if (idx < 5) {
+          const scores = [4.9, 4.8, 4.7, 4.9, 4.6];
+          initialRating = scores[idx];
+          ratings.push({
+            id: `rat_seed_${idx + 1}`,
+            offerId: raw.id,
+            bookingId: `HIST-2026-00000${idx + 1}`,
+            raterId: "mem_shivam",
+            score: initialRating,
+            createdAt: new Date(nowMs - (idx + 2) * 24 * HOUR_MS).toISOString()
+          });
+        }
+
+        offers.push({
+          id: raw.id,
+          title: raw.title,
+          mentorId: raw.mentorId,
+          mentorName: mentor.name,
+          category: raw.category,
+          level: raw.level,
+          durationMinutes: raw.durationMinutes,
+          creditCost: raw.creditCost,
+          description: raw.description,
+          averageRating: initialRating,
+          ratingCount: initialRating !== null ? 1 : 0,
+          slots
+        });
+      });
+
+      const histId = "SS-2026-000011";
+      bookings.push({
+        id: histId,
+        offerId: "off_2",
+        slotId: "off_2_hist",
+        skillTitle: "Figma Auto-Layout & Component Variants",
+        category: "Design",
+        mentorId: "mem_pranjal",
+        mentorName: "Pranjal",
+        learnerId: "mem_ruturaj",
+        learnerName: "Ruturaj",
+        startAt: new Date(nowMs - 26 * HOUR_MS).toISOString(),
+        endAt: new Date(nowMs - 25 * HOUR_MS).toISOString(),
+        durationMinutes: 60,
+        creditCost: 4,
+        status: "Completed",
+        createdAt: new Date(nowMs - 30 * HOUR_MS).toISOString(),
+        cancelledAt: null,
+        completedAt: new Date(nowMs - 25 * HOUR_MS).toISOString(),
+        refundAmount: 0,
+        rating: 5
+      });
+
+      ledger.push(
+        {
+          id: "txn_hist_1",
+          memberId: "mem_ruturaj",
+          type: "booking",
+          amount: -4,
+          dateTime: new Date(nowMs - 30 * HOUR_MS).toISOString(),
+          bookingId: histId,
+          offerId: "off_2",
+          description: 'Booked "Figma Auto-Layout & Component Variants" with Pranjal'
+        },
+        {
+          id: "txn_hist_2",
+          memberId: "mem_pranjal",
+          type: "earning",
+          amount: 4,
+          dateTime: new Date(nowMs - 25 * HOUR_MS).toISOString(),
+          bookingId: histId,
+          offerId: "off_2",
+          description: 'Completed teaching "Figma Auto-Layout & Component Variants" to Ruturaj'
+        }
+      );
+
+      return {
+        rollNumber: ROLL_NUMBER,
+        theme: "dark",
+        uiMode: "glass",
+        activeRoute: "dashboard",
+        currentMemberId: "mem_ruturaj",
+        bookingSequence: 12,
+        lastBookingConfirmation: null,
+        marketplaceFilters: {
+          search: "",
+          category: "All",
+          level: "All",
+          sortBy: "rating_desc",
+          selectedOfferId: "off_1"
+        },
+        draftRatings: {},
+        members,
+        offers,
+        bookings,
+        ledger,
+        ratings
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch {
+        showToast("Could not save state to LocalStorage.", "error");
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          appState = createSeedState();
+          saveState();
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        if (
+          !parsed ||
+          !Array.isArray(parsed.members) ||
+          parsed.members.length < 10 ||
+          !Array.isArray(parsed.offers) ||
+          !Array.isArray(parsed.bookings) ||
+          !Array.isArray(parsed.ledger)
+        ) {
+          appState = createSeedState();
+          saveState();
+          return;
+        }
+        const seed = createSeedState();
+        const mergedMembers = parsed.members.map((m, idx) => ({
+          ...m,
+          photoUrl: m.photoUrl || seed.members[idx]?.photoUrl || REAL_PHOTOS.male1
+        }));
+        appState = {
+          ...seed,
+          ...parsed,
+          rollNumber: ROLL_NUMBER,
+          theme: parsed.theme === "light" ? "light" : "dark",
+          uiMode: parsed.uiMode === "minimal" ? "minimal" : "glass",
+          members: mergedMembers,
+          marketplaceFilters: {
+            ...seed.marketplaceFilters,
+            ...(parsed.marketplaceFilters || {})
+          },
+          draftRatings: parsed.draftRatings || {},
+          ratings: Array.isArray(parsed.ratings) ? parsed.ratings : []
+        };
+      } catch {
+        appState = createSeedState();
+        saveState();
+      }
+    }
+
+    function applyThemeAndMode() {
+      const theme = appState.theme === "light" ? "light" : "dark";
+      const uiMode = appState.uiMode === "minimal" ? "minimal" : "glass";
+      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.setAttribute("data-ui", uiMode);
+
+      const themeBtn = document.getElementById("themeToggleBtn");
+      if (themeBtn) {
+        themeBtn.textContent = theme === "dark" ? "Light Color Mode" : "Dark Color Mode";
+      }
+
+      const modeLabel = document.getElementById("railModeLabel");
+      if (modeLabel) {
+        modeLabel.textContent = uiMode === "glass" ? "Glassmorphism UI" : "Minimalism UI";
+      }
+
+      const badgeText = document.getElementById("uiModeBadgeText");
+      if (badgeText) {
+        badgeText.textContent = uiMode === "glass" ? "UI: Glassmorphism" : "UI: Minimalism";
+      }
+
+      const railModeBtn = document.getElementById("railUiModeBtn");
+      if (railModeBtn) {
+        railModeBtn.textContent =
+          uiMode === "glass" ? "Switch to Minimalism UI" : "Switch to Glassmorphism UI";
+      }
+    }
+
+    function toggleUIMode() {
+      appState.uiMode = appState.uiMode === "glass" ? "minimal" : "glass";
+      applyThemeAndMode();
+      saveState();
+      renderAll();
+      showToast(
+        appState.uiMode === "minimal"
+          ? "Switched to Minimalism UI."
+          : "Switched to Glassmorphism UI.",
+        "info"
+      );
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === "dark" ? "light" : "dark";
+      applyThemeAndMode();
+      saveState();
+      renderCanvas();
+      showToast(`Switched to ${appState.theme} color theme.`, "info");
+    }
+
+    function confirmResetDemo() {
+      if (!window.confirm("Reset all demo data for all 10 students back to the initial seed state?")) return;
+      appState = createSeedState();
+      saveState();
+      renderAll();
+      showToast("Demo data reset to original seed state.", "success");
+    }
+
+    /* ---------------------------------------------------------------------
+       CENTRALIZED DOMAIN SELECTORS & CALCULATIONS
+    --------------------------------------------------------------------- */
+    function getCurrentMember() {
+      return appState.members.find((m) => m.id === appState.currentMemberId) || appState.members[0];
+    }
+
+    function getMemberById(memberId) {
+      return appState.members.find((m) => m.id === memberId) || appState.members[0];
+    }
+
+    function calculateWalletBalance(memberId) {
+      const sum = appState.ledger
+        .filter((entry) => entry.memberId === memberId)
+        .reduce((acc, entry) => acc + Number(entry.amount || 0), 0);
+      return STARTING_CREDITS + sum;
+    }
+
+    function getWalletSummary(memberId) {
+      const entries = appState.ledger.filter((e) => e.memberId === memberId);
+      const earned = entries
+        .filter((e) => e.type === "earning" && Number(e.amount) > 0)
+        .reduce((s, e) => s + Number(e.amount), 0);
+      const refunded = entries
+        .filter((e) => e.type === "refund" && Number(e.amount) > 0)
+        .reduce((s, e) => s + Number(e.amount), 0);
+      const grossBooked = entries
+        .filter((e) => e.type === "booking" && Number(e.amount) < 0)
+        .reduce((s, e) => s + Math.abs(Number(e.amount)), 0);
+      const netSpent = Math.max(0, grossBooked - refunded);
+      const pending = appState.bookings
+        .filter((b) => b.learnerId === memberId && b.status === "Booked")
+        .reduce((s, b) => s + Number(b.creditCost), 0);
+
+      return {
+        balance: calculateWalletBalance(memberId),
+        earned,
+        spent: netSpent,
+        grossBooked,
+        refunded,
+        pending
+      };
+    }
+
+    function getAvailableSlots(offer, nowMs = Date.now()) {
+      if (!offer || !Array.isArray(offer.slots)) return [];
+      return offer.slots
+        .filter((slot) => {
+          const startMs = new Date(slot.startAt).getTime();
+          return !slot.isBooked && startMs > nowMs && startMs <= nowMs + SEVEN_DAYS_MS;
+        })
+        .sort((a, b) => new Date(a.startAt) - new Date(b.startAt));
+    }
+
+    function getOfferAverageRating(offerId) {
+      const list = appState.ratings.filter((r) => r.offerId === offerId);
+      const offer = appState.offers.find((o) => o.id === offerId);
+      if (list.length === 0) {
+        return {
+          average: offer ? offer.averageRating : null,
+          count: offer ? offer.ratingCount : 0
+        };
+      }
+      const sum = list.reduce((acc, r) => acc + Number(r.score), 0);
+      return {
+        average: Number((sum / list.length).toFixed(1)),
+        count: list.length
+      };
+    }
+
+    /* ---------------------------------------------------------------------
+       CENTRALIZED BOOKING, CANCELLATION, COMPLETION & RATING ACTIONS
+    --------------------------------------------------------------------- */
+    function validateBooking(learnerId, offerId, slotId, nowMs = Date.now()) {
+      const offer = appState.offers.find((o) => o.id === offerId);
+      if (!offer) return { ok: false, message: "Selected skill offer could not be found." };
+      if (offer.mentorId === learnerId) {
+        return { ok: false, message: "You cannot book your own skill offer." };
+      }
+      const slot = offer.slots.find((s) => s.id === slotId);
+      if (!slot) return { ok: false, message: "This time slot is no longer available." };
+      const startMs = new Date(slot.startAt).getTime();
+      if (slot.isBooked || startMs <= nowMs || startMs > nowMs + SEVEN_DAYS_MS) {
+        return { ok: false, message: "This time slot is no longer available." };
+      }
+      const activeCount = appState.bookings.filter(
+        (b) => b.learnerId === learnerId && b.status === "Booked"
+      ).length;
+      if (activeCount >= MAX_ACTIVE_BOOKINGS) {
+        return { ok: false, message: "You have reached your maximum limit of 3 active bookings." };
+      }
+      const candStart = startMs;
+      const candEnd = new Date(slot.endAt).getTime();
+      const hasOverlap = appState.bookings.some((b) => {
+        if (b.learnerId !== learnerId || b.status === "Cancelled") return false;
+        const bStart = new Date(b.startAt).getTime();
+        const bEnd = new Date(b.endAt).getTime();
+        return candStart < bEnd && candEnd > bStart;
+      });
+      if (hasOverlap) {
+        return { ok: false, message: "You already have another session scheduled during this time." };
+      }
+      if (calculateWalletBalance(learnerId) < offer.creditCost) {
+        return { ok: false, message: "You don't have enough credits to book this session." };
+      }
+      return { ok: true, offer, slot };
+    }
+
+    function bookSession(offerId, slotId) {
+      const nowMs = Date.now();
+      const learner = getCurrentMember();
+      const check = validateBooking(learner.id, offerId, slotId, nowMs);
+      if (!check.ok) {
+        showToast(check.message, "error");
+        return { ok: false, message: check.message };
+      }
+
+      const { offer, slot } = check;
+      const bookingId = nextBookingId();
+      const createdAt = new Date(nowMs).toISOString();
+
+      const booking = {
+        id: bookingId,
+        offerId: offer.id,
+        slotId: slot.id,
+        skillTitle: offer.title,
+        category: offer.category,
+        mentorId: offer.mentorId,
+        mentorName: offer.mentorName,
+        learnerId: learner.id,
+        learnerName: learner.name,
+        startAt: slot.startAt,
+        endAt: slot.endAt,
+        durationMinutes: offer.durationMinutes,
+        creditCost: offer.creditCost,
+        status: "Booked",
+        createdAt,
+        cancelledAt: null,
+        completedAt: null,
+        refundAmount: 0,
+        rating: null
+      };
+
+      const ledgerEntry = {
+        id: generateId("txn"),
+        memberId: learner.id,
+        type: "booking",
+        amount: -offer.creditCost,
+        dateTime: createdAt,
+        bookingId,
+        offerId: offer.id,
+        description: `Booked "${offer.title}" (${bookingId}) with ${offer.mentorName}`
+      };
+
+      slot.isBooked = true;
+      slot.bookedByMemberId = learner.id;
+      slot.bookingId = bookingId;
+
+      appState.bookings.unshift(booking);
+      appState.ledger.unshift(ledgerEntry);
+      appState.lastBookingConfirmation = booking;
+
+      saveState();
+      renderAll();
+      showToast(`Booked session! Confirmation ID: ${bookingId}`, "success");
+      return { ok: true, booking };
+    }
+
+    function cancelSession(bookingId) {
+      const nowMs = Date.now();
+      const learner = getCurrentMember();
+      const booking = appState.bookings.find((b) => b.id === bookingId);
+
+      if (!booking || booking.learnerId !== learner.id) {
+        showToast("Booking not found for the active learner.", "error");
+        return;
+      }
+      if (booking.status !== "Booked") {
+        showToast(`Cannot cancel a session with status "${booking.status}".`, "error");
+        return;
+      }
+      if (appState.ledger.some((e) => e.bookingId === booking.id && e.type === "refund")) {
+        showToast("Refund has already been processed for this booking.", "error");
+        return;
+      }
+
+      const hoursLeft = (new Date(booking.startAt).getTime() - nowMs) / HOUR_MS;
+      const refundCredits = hoursLeft >= 2 ? booking.creditCost : Math.floor(booking.creditCost / 2);
+      const nonRefundable = booking.creditCost - refundCredits;
+      const cancelledAt = new Date(nowMs).toISOString();
+
+      booking.status = "Cancelled";
+      booking.cancelledAt = cancelledAt;
+      booking.refundAmount = refundCredits;
+
+      const offer = appState.offers.find((o) => o.id === booking.offerId);
+      if (offer) {
+        const slot = offer.slots.find((s) => s.id === booking.slotId);
+        if (slot) {
+          slot.isBooked = false;
+          slot.bookedByMemberId = null;
+          slot.bookingId = null;
+        }
+      }
+
+      if (refundCredits > 0) {
+        appState.ledger.unshift({
+          id: generateId("txn"),
+          memberId: learner.id,
+          type: "refund",
+          amount: refundCredits,
+          dateTime: cancelledAt,
+          bookingId: booking.id,
+          offerId: booking.offerId,
+          description: `Refund (${refundCredits} cr${nonRefundable > 0 ? `, ${nonRefundable} cr non-refundable` : ""}) for cancelled ${booking.id}`
+        });
+      }
+
+      saveState();
+      renderAll();
+      showToast(`Cancelled ${booking.id}. Refunded ${refundCredits} credit(s).`, "success");
+    }
+
+    function completeSession(bookingId) {
+      const nowMs = Date.now();
+      const mentor = getCurrentMember();
+      const booking = appState.bookings.find((b) => b.id === bookingId);
+
+      if (!booking) {
+        showToast("Booking record not found.", "error");
+        return;
+      }
+      if (booking.mentorId !== mentor.id) {
+        showToast("Only the session's mentor can complete it.", "error");
+        return;
+      }
+      if (booking.status !== "Booked") {
+        showToast(`Cannot complete a session that is "${booking.status}".`, "error");
+        return;
+      }
+      if (nowMs < new Date(booking.startAt).getTime()) {
+        showToast("Sessions can only be marked Completed after their scheduled start time.", "error");
+        return;
+      }
+      if (appState.ledger.some((e) => e.bookingId === booking.id && e.type === "earning")) {
+        showToast("Mentor credits for this session were already recorded.", "error");
+        return;
+      }
+
+      const completedAt = new Date(nowMs).toISOString();
+      booking.status = "Completed";
+      booking.completedAt = completedAt;
+
+      appState.ledger.unshift({
+        id: generateId("txn"),
+        memberId: mentor.id,
+        type: "earning",
+        amount: booking.creditCost,
+        dateTime: completedAt,
+        bookingId: booking.id,
+        offerId: booking.offerId,
+        description: `Earned +${booking.creditCost} credits for completing "${booking.skillTitle}" (${booking.id})`
+      });
+
+      saveState();
+      renderAll();
+      showToast(`Completed ${booking.id}! Credited +${booking.creditCost} to ${mentor.name}.`, "success");
+    }
+
+    function submitRating(bookingId, score) {
+      const learner = getCurrentMember();
+      const numeric = Number(score);
+      if (!Number.isInteger(numeric) || numeric < 1 || numeric > 5) {
+        showToast("Rating must be between 1 and 5.", "error");
+        return;
+      }
+      const booking = appState.bookings.find((b) => b.id === bookingId);
+      if (!booking || booking.learnerId !== learner.id) {
+        showToast("Booking not found.", "error");
+        return;
+      }
+      if (booking.status !== "Completed") {
+        showToast("You can rate a session only after it is Completed.", "error");
+        return;
+      }
+      if (booking.rating !== null || appState.ratings.some((r) => r.bookingId === bookingId)) {
+        showToast("You have already rated this session.", "error");
+        return;
+      }
+
+      booking.rating = numeric;
+      appState.ratings.push({
+        id: generateId("rat"),
+        offerId: booking.offerId,
+        bookingId: booking.id,
+        raterId: learner.id,
+        score: numeric,
+        createdAt: new Date().toISOString()
+      });
+
+      const offer = appState.offers.find((o) => o.id === booking.offerId);
+      if (offer) {
+        const stats = getOfferAverageRating(offer.id);
+        offer.averageRating = stats.average;
+        offer.ratingCount = stats.count;
+      }
+
+      saveState();
+      renderAll();
+      showToast(`Submitted ${numeric}/5 rating for "${booking.skillTitle}".`, "success");
+    }
+
+    function createOffer(payload) {
+      const nowMs = Date.now();
+      const mentor = getCurrentMember();
+      const title = String(payload.title || "").trim();
+      const description = String(payload.description || "").trim();
+      const category = String(payload.category || "");
+      const level = String(payload.level || "");
+      const durationMinutes = Number(payload.durationMinutes);
+      const creditCost = Number(payload.creditCost);
+      const rawSlots = Array.isArray(payload.slotInputs) ? payload.slotInputs : [];
+
+      if (!title) {
+        showToast("Skill title cannot be empty.", "error");
+        return false;
+      }
+      if (!description) {
+        showToast("Please add a short description.", "error");
+        return false;
+      }
+      if (!CATEGORIES.includes(category)) {
+        showToast("Invalid skill category.", "error");
+        return false;
+      }
+      if (!LEVELS.includes(level)) {
+        showToast("Invalid skill level.", "error");
+        return false;
+      }
+      if (!DURATIONS.includes(durationMinutes)) {
+        showToast("Duration must be 30 or 60 minutes.", "error");
+        return false;
+      }
+      if (!Number.isInteger(creditCost) || creditCost < MIN_CREDIT_COST || creditCost > MAX_CREDIT_COST) {
+        showToast("Credit cost must be between 1 and 5.", "error");
+        return false;
+      }
+
+      const validStartMs = [];
+      for (const rawDt of rawSlots) {
+        if (!rawDt) continue;
+        const ms = new Date(rawDt).getTime();
+        if (Number.isNaN(ms)) continue;
+        if (ms <= nowMs) {
+          showToast("Past time slots are not allowed.", "error");
+          return false;
+        }
+        if (ms > nowMs + SEVEN_DAYS_MS) {
+          showToast("Time slots must fall within the next 7 days.", "error");
+          return false;
+        }
+        validStartMs.push(ms);
+      }
+
+      if (validStartMs.length === 0) {
+        showToast("Add at least one valid future time slot.", "error");
+        return false;
+      }
+
+      const offerId = generateId("off");
+      const slots = validStartMs
+        .sort((a, b) => a - b)
+        .map((startMs, i) => ({
+          id: `${offerId}_slot_${i + 1}`,
+          offerId,
+          startAt: new Date(startMs).toISOString(),
+          endAt: new Date(startMs + durationMinutes * MIN_MS).toISOString(),
+          isBooked: false,
+          bookedByMemberId: null,
+          bookingId: null
+        }));
+
+      appState.offers.unshift({
+        id: offerId,
+        title,
+        mentorId: mentor.id,
+        mentorName: mentor.name,
+        category,
+        level,
+        durationMinutes,
+        creditCost,
+        description,
+        averageRating: null,
+        ratingCount: 0,
+        slots
+      });
+
+      appState.marketplaceFilters.selectedOfferId = offerId;
+      saveState();
+      renderAll();
+      showToast(`Published "${title}" to the Marketplace!`, "success");
+      return true;
+    }
+
+    function exportLedgerCSV() {
+      const member = getCurrentMember();
+      const rows = appState.ledger.filter((e) => e.memberId === member.id);
+      const header = ["Transaction ID", "Member", "Type", "Signed Credits", "Date/Time", "Booking ID", "Description"];
+      const lines = [
+        header.join(","),
+        ...rows.map((r) =>
+          [
+            r.id,
+            member.name,
+            r.type,
+            r.amount,
+            `"${formatDateTime(r.dateTime)}"`,
+            r.bookingId || "",
+            `"${String(r.description || "").replace(/"/g, '""')}"`
+          ].join(",")
+        )
+      ];
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `skillswap_${member.name.toLowerCase()}_${ROLL_NUMBER}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${member.name}'s ledger CSV.`, "success");
+    }
+
+    /* ---------------------------------------------------------------------
+       NAVIGATION & CHROME SYNC
+    --------------------------------------------------------------------- */
+    function navigateTo(route) {
+      const valid = ["dashboard", "marketplace", "wallet", "sessions", "mentor"];
+      appState.activeRoute = valid.includes(route) ? route : "dashboard";
+      saveState();
+      toggleRail(false);
+      renderAll();
+    }
+
+    function switchMember(memberId) {
+      if (!appState.members.some((m) => m.id === memberId)) return;
+      appState.currentMemberId = memberId;
+      appState.lastBookingConfirmation = null;
+      saveState();
+      renderAll();
+      showToast(`Active student switched to ${getCurrentMember().name}.`, "info");
+    }
+
+    function toggleRail(force) {
+      const rail = document.getElementById("glassRail");
+      const backdrop = document.getElementById("railBackdrop");
+      const next = typeof force === "boolean" ? force : !rail.classList.contains("open");
+      rail.classList.toggle("open", next);
+      backdrop.classList.toggle("open", next);
+    }
+
+    function syncChrome() {
+      applyThemeAndMode();
+      const member = getCurrentMember();
+      const wallet = getWalletSummary(member.id);
+      const activeBookingsCount = appState.bookings.filter(
+        (b) => b.learnerId === member.id && b.status === "Booked"
+      ).length;
+      const mentorBookingsCount = appState.bookings.filter((b) => b.mentorId === member.id).length;
+
+      document.getElementById("railRollPill").textContent = `Roll No: ${ROLL_NUMBER}`;
+      document.getElementById("countMembers").textContent = String(appState.members.length);
+      document.getElementById("countOffers").textContent = String(appState.offers.length);
+      document.getElementById("countWallet").textContent = `${wallet.balance} cr`;
+      document.getElementById("countSessions").textContent = String(activeBookingsCount);
+      document.getElementById("countMentor").textContent = String(mentorBookingsCount);
+
+      const avatarEl = document.getElementById("topbarAvatar");
+      avatarEl.src = member.photoUrl;
+      avatarEl.alt = `${member.name} portrait`;
+
+      const switcher = document.getElementById("studentSwitcher");
+      switcher.innerHTML = appState.members
+        .map(
+          (m) =>
+            `<option value="${escapeHTML(m.id)}" ${m.id === member.id ? "selected" : ""}>${escapeHTML(
+              m.name
+            )}</option>`
+        )
+        .join("");
+
+      document.getElementById("topbarCreditGauge").innerHTML = renderCreditGauge(
+        wallet.balance,
+        MAX_CREDIT_SCALE,
+        `${member.name}'s Balance`,
+        "cr"
+      );
+
+      const modeName = appState.uiMode === "minimal" ? "Minimalism UI" : "Glassmorphism UI";
+      const titles = {
+        dashboard: ["Dashboard", `Roll ${ROLL_NUMBER} · ${modeName} · 10 Student Profiles`],
+        marketplace: ["Skill Marketplace", `${modeName} · Peer skill offers, open slots & instant booking`],
+        wallet: ["Credit Wallet", `${modeName} · Credit balances, bars & verified ledger`],
+        sessions: ["My Sessions", `${modeName} · Learner schedule, 2-hour cancellation refunds & ratings`],
+        mentor: ["Mentor Desk", `${modeName} · Publish offers, chronological bookings & completions`]
+      };
+      const [h1, sub] = titles[appState.activeRoute] || titles.dashboard;
+      document.getElementById("topbarTitle").textContent = h1;
+      document.getElementById("topbarSub").textContent = sub;
+
+      document.querySelectorAll("#railNav .rail-item").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.route === appState.activeRoute);
+      });
+    }
+
+    /* ---------------------------------------------------------------------
+       MODULE RENDERERS
+    --------------------------------------------------------------------- */
+    function renderDashboard() {
+      const member = getCurrentMember();
+      const wallet = getWalletSummary(member.id);
+      const nowMs = Date.now();
+
+      const activeBookings = appState.bookings.filter(
+        (b) => b.learnerId === member.id && b.status === "Booked"
+      );
+      const completedLearning = appState.bookings.filter(
+        (b) => b.learnerId === member.id && b.status === "Completed"
+      );
+      const completedTeaching = appState.bookings.filter(
+        (b) => b.mentorId === member.id && b.status === "Completed"
+      );
+      const teachingOffers = appState.offers.filter((o) => o.mentorId === member.id);
+      const recentTxns = appState.ledger.filter((e) => e.memberId === member.id).slice(0, 5);
+
+      const bookedCats = new Set(
+        appState.bookings.filter((b) => b.learnerId === member.id).map((b) => b.category)
+      );
+      const recommended = appState.offers
+        .filter((o) => o.mentorId !== member.id && getAvailableSlots(o, nowMs).length > 0)
+        .sort((a, b) => {
+          const matchDiff = (bookedCats.has(b.category) ? 1 : 0) - (bookedCats.has(a.category) ? 1 : 0);
+          if (matchDiff !== 0) return matchDiff;
+          return (b.averageRating || 0) - (a.averageRating || 0);
+        })
+        .slice(0, 3);
+
+      const leaderboard = [...appState.members]
+        .map((m) => ({
+          member: m,
+          taughtCount: appState.bookings.filter((b) => b.mentorId === m.id && b.status === "Completed").length
+        }))
+        .sort((a, b) => b.taughtCount - a.taughtCount);
+
+      const badges = [
+        { label: "First Mentor", unlocked: teachingOffers.length > 0 || completedTeaching.length > 0 },
+        { label: "First Learning Session", unlocked: activeBookings.length + completedLearning.length > 0 },
+        { label: "Fast Learner", unlocked: completedLearning.length >= 1 },
+        { label: "Knowledge Sharer", unlocked: completedTeaching.length >= 1 },
+        { label: "5 Sessions Completed", unlocked: completedLearning.length + completedTeaching.length >= 5 }
+      ];
+
+      const totalVol = Math.max(1, wallet.balance + wallet.spent + wallet.earned);
+      const availPct = Math.round((wallet.balance / totalVol) * 100);
+      const earnedPct = Math.round((wallet.earned / totalVol) * 100);
+
+      return `
+        <div class="glass-hero">
+          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+            <img class="photo-hero" src="${escapeHTML(member.photoUrl)}" alt="${escapeHTML(member.name)} portrait" />
+            <div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
+                <span class="badge badge-violet">Roll No: ${ROLL_NUMBER}</span>
+                <span class="badge badge-green">Balance: ${wallet.balance} cr</span>
+                <span class="badge badge-blue">${appState.uiMode === "minimal" ? "Minimalism UI" : "Glassmorphism UI"}</span>
+              </div>
+              <h1 style="margin:0;font-size:25px;font-weight:800;">Welcome, ${escapeHTML(member.name)}</h1>
+              <p style="margin:4px 0 0;color:var(--text-secondary);font-size:13px;">${escapeHTML(member.tagline)} · Teach One Hour. Learn One Hour. Keep Every Credit Honest.</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-primary" onclick="navigateTo('marketplace')">Explore Marketplace</button>
+            <button class="btn-secondary" onclick="toggleUIMode()">${appState.uiMode === "glass" ? "Minimalism UI" : "Glassmorphism UI"}</button>
+            <button class="btn-secondary" onclick="navigateTo('mentor')">Create Offer</button>
+          </div>
+        </div>
+
+        <!-- All 10 Students Real Photo Grid with Credit Numbers + Bars -->
+        <div class="glass-plane" style="margin-bottom:24px;">
+          <div class="section-head" style="margin-bottom:16px;">
+            <div>
+              <h2 class="section-h2">Student Roster (10 Members)</h2>
+              <p class="section-p">Click any student photo card to switch active profile across all modules</p>
+            </div>
+          </div>
+          <div class="student-grid">
+            ${appState.members
+              .map((m) => {
+                const isActive = m.id === member.id;
+                const bal = calculateWalletBalance(m.id);
+                const barW = Math.min(100, Math.max(8, Math.round((bal / MAX_CREDIT_SCALE) * 100)));
+                return `
+                  <button type="button" class="student-tile ${isActive ? "active" : ""}" onclick="switchMember('${escapeHTML(m.id)}')" title="${escapeHTML(m.name)}">
+                    <img class="photo-ring" src="${escapeHTML(m.photoUrl)}" alt="${escapeHTML(m.name)} portrait" />
+                    <div style="min-width:0;flex:1;">
+                      <div style="font-weight:700;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                        <span>${escapeHTML(m.name)}</span>
+                        <span style="font-size:12px;font-weight:800;color:var(--green);">${bal} cr</span>
+                      </div>
+                      <div style="font-size:11px;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHTML(m.teachSkills[0])}${isActive ? " · Active" : ""}</div>
+                      <div class="credit-track" style="height:7px;margin-top:6px;">
+                        <div class="credit-fill" style="width:${barW}%;"></div>
+                      </div>
+                    </div>
+                  </button>
+                `;
+              })
+              .join("")}
+          </div>
+        </div>
+
+        <!-- Credit & Session Cards Showing Numbers + Bars -->
+        <div class="grid-4" style="margin-bottom:24px;">
+          <div class="depth-metric">
+            <div class="metric-eyebrow">Available Credits</div>
+            <div class="metric-big-num" style="color:var(--green);">${wallet.balance} cr</div>
+            ${renderCreditGauge(wallet.balance, MAX_CREDIT_SCALE, "Reserve Bar", "cr")}
+            <div class="metric-note">Pending in active bookings: ${wallet.pending} cr</div>
+          </div>
+          <div class="depth-metric">
+            <div class="metric-eyebrow">Active Bookings</div>
+            <div class="metric-big-num">${activeBookings.length} / ${MAX_ACTIVE_BOOKINGS}</div>
+            ${renderCreditGauge(activeBookings.length, MAX_ACTIVE_BOOKINGS, "Booking Slots", "slots", "var(--blue)")}
+            <div class="metric-note">Up to ${MAX_ACTIVE_BOOKINGS} concurrent sessions</div>
+          </div>
+          <div class="depth-metric">
+            <div class="metric-eyebrow">Completed Sessions</div>
+            <div class="metric-big-num">${completedLearning.length + completedTeaching.length}</div>
+            ${renderCreditGauge(completedLearning.length + completedTeaching.length, 6, "Sessions Done", "done", "var(--violet)")}
+            <div class="metric-note">${completedLearning.length} learned · ${completedTeaching.length} taught</div>
+          </div>
+          <div class="depth-metric">
+            <div class="metric-eyebrow">Teaching Offers</div>
+            <div class="metric-big-num">${teachingOffers.length}</div>
+            ${renderCreditGauge(teachingOffers.length, 4, "Published Offers", "offers", "var(--amber)")}
+            <div class="metric-note">Earned total: ${wallet.earned} cr</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:24px;">
+          <div class="glass-plane">
+            <div class="section-head">
+              <div>
+                <h2 class="section-h2">Upcoming Learning Sessions</h2>
+                <p class="section-p">Scheduled sessions for ${escapeHTML(member.name)}</p>
+              </div>
+              <button class="btn-secondary" onclick="navigateTo('sessions')">My Sessions</button>
+            </div>
+            ${
+              activeBookings.length === 0
+                ? `<div class="empty-plane">No upcoming active sessions. <button class="btn-primary" style="margin-left:8px;" onclick="navigateTo('marketplace')">Browse Skills</button></div>`
+                : activeBookings
+                    .map(
+                      (b) => `
+                  <div class="glass-subplane" style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+                    <div>
+                      <div style="font-weight:700;">${escapeHTML(b.skillTitle)}</div>
+                      <div style="font-size:12px;color:var(--text-secondary);">Mentor: ${escapeHTML(b.mentorName)} · ${formatDateTime(b.startAt)}</div>
+                      <div style="font-size:11px;color:var(--text-muted);">${escapeHTML(b.id)} · <strong>${b.creditCost} cr</strong></div>
+                    </div>
+                    <span class="badge badge-amber">${escapeHTML(b.status)}</span>
+                  </div>
+                `
+                    )
+                    .join("")
+            }
+          </div>
+
+          <div class="glass-plane">
+            <div class="section-head">
+              <div>
+                <h2 class="section-h2">Recent Ledger Stream</h2>
+                <p class="section-p">Latest entries for ${escapeHTML(member.name)}</p>
+              </div>
+              <button class="btn-secondary" onclick="navigateTo('wallet')">Open Wallet</button>
+            </div>
+            ${
+              recentTxns.length === 0
+                ? `<div class="empty-plane">No ledger entries yet.</div>`
+                : recentTxns
+                    .map((t) => {
+                      const amt = Number(t.amount);
+                      const pos = amt >= 0;
+                      const w = Math.min(100, Math.max(16, Math.abs(amt) * 20));
+                      return `
+                        <div class="glass-subplane" style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+                          <div style="min-width:0;flex:1;">
+                            <div style="font-weight:600;font-size:13px;">${escapeHTML(t.description)}</div>
+                            <div style="font-size:11.5px;color:var(--text-muted);">${escapeHTML(t.type.toUpperCase())} · ${formatDateTime(t.dateTime)}</div>
+                          </div>
+                          <div style="min-width:104px;text-align:right;">
+                            <div style="font-weight:800;font-size:13px;color:${pos ? "var(--green)" : "var(--rose)"};margin-bottom:4px;">${pos ? `+${amt}` : amt} cr</div>
+                            <div class="credit-track" style="height:8px;">
+                              <div class="credit-fill" style="width:${w}%;background:${pos ? "var(--green)" : "var(--rose)"};animation:none;"></div>
+                            </div>
+                          </div>
+                        </div>
+                      `;
+                    })
+                    .join("")
+            }
+          </div>
+        </div>
+
+        <div class="glass-plane" style="margin-bottom:24px;">
+          <div class="section-head">
+            <div>
+              <h2 class="section-h2">Recommended Skills</h2>
+              <p class="section-p">Rule-based suggestions matching ${escapeHTML(member.name)}'s booked categories</p>
+            </div>
+            <button class="btn-secondary" onclick="navigateTo('marketplace')">All Offers</button>
+          </div>
+          <div class="grid-3">
+            ${recommended
+              .map((o) => {
+                const mentorObj = getMemberById(o.mentorId);
+                const openCount = getAvailableSlots(o, nowMs).length;
+                return `
+                  <div class="glass-subplane" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+                    <div>
+                      <span class="badge badge-blue">${escapeHTML(o.category)}</span>
+                      <div style="font-weight:700;font-size:15px;margin-top:8px;">${escapeHTML(o.title)}</div>
+                      <div style="display:flex;align-items:center;gap:9px;margin-top:8px;font-size:12px;color:var(--text-secondary);">
+                        <img class="photo-mini" src="${escapeHTML(mentorObj.photoUrl)}" alt="${escapeHTML(o.mentorName)} portrait" />
+                        <span>${escapeHTML(o.mentorName)} · ${o.durationMinutes} min · <strong>${o.creditCost} cr</strong></span>
+                      </div>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <span style="font-size:11.5px;color:var(--green);font-weight:700;">${openCount} slot(s) open</span>
+                      <button class="btn-primary" style="padding:7px 13px;font-size:12px;" onclick="selectOfferForBooking('${escapeHTML(o.id)}')">Book (${o.creditCost} cr)</button>
+                    </div>
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass-plane">
+            <h3 style="margin:0 0 14px;font-size:16px;">Credit Orbit · ${escapeHTML(member.name)}</h3>
+            <div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap;">
+              <div class="glass-orbit-wrap">
+                <div class="glass-orbit-ring" style="background:conic-gradient(var(--green) 0% ${availPct}%, var(--blue) ${availPct}% ${Math.min(100, availPct + earnedPct)}%, var(--violet) ${Math.min(100, availPct + earnedPct)}% 100%);padding:6px;border-radius:50%;">
+                  <div style="width:100%;height:100%;border-radius:50%;background:var(--bg-void);"></div>
+                </div>
+                <div class="glass-orbit-hub">
+                  <div class="wave-bars" aria-hidden="true">
+                    <span class="wave-bar"></span>
+                    <span class="wave-bar"></span>
+                    <span class="wave-bar"></span>
+                    <span class="wave-bar"></span>
+                    <span class="wave-bar"></span>
+                  </div>
+                  <span style="font-size:12px;font-weight:800;color:var(--text-primary);">${wallet.balance} cr</span>
+                </div>
+              </div>
+              <div style="flex:1;min-width:190px;display:flex;flex-direction:column;gap:10px;font-size:12.5px;">
+                <div><span class="badge badge-green">Available: ${wallet.balance} cr</span> <span style="color:var(--text-secondary);margin-left:6px;">(${availPct}%)</span></div>
+                <div><span class="badge badge-blue">Earned: ${wallet.earned} cr</span> <span style="color:var(--text-secondary);margin-left:6px;">(${earnedPct}%)</span></div>
+                <div><span class="badge badge-rose">Net Spent: ${wallet.spent} cr</span></div>
+                <div><span class="badge badge-amber">Pending: ${wallet.pending} cr</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-plane">
+            <h3 style="margin:0 0 10px;font-size:16px;">Skill DNA &amp; Badges</h3>
+            <div style="font-size:12.5px;color:var(--text-secondary);margin-bottom:6px;"><strong>Can Teach:</strong> ${member.teachSkills.map(escapeHTML).join(", ")}</div>
+            <div style="font-size:12.5px;color:var(--text-secondary);margin-bottom:6px;"><strong>Wants to Learn:</strong> ${member.wantSkills.map(escapeHTML).join(", ")}</div>
+            <div style="font-size:12.5px;color:var(--text-secondary);margin-bottom:14px;"><strong>Interests:</strong> ${member.interests.map(escapeHTML).join(", ")}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:7px;">
+              ${badges
+                .map(
+                  (b) =>
+                    `<span class="badge ${b.unlocked ? "badge-violet" : ""}" style="${
+                      b.unlocked ? "" : "opacity:0.42;background:var(--plane-sub);color:var(--text-muted);"
+                    }">${escapeHTML(b.label)}</span>`
+                )
+                .join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:22px;">
+          <div class="glass-plane">
+            <h3 style="margin:0 0 14px;font-size:16px;">Mentor Leaderboard</h3>
+            ${leaderboard
+              .slice(0, 5)
+              .map(
+                (item, idx) => `
+              <div class="glass-subplane" style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <img class="photo-mini" src="${escapeHTML(item.member.photoUrl)}" alt="${escapeHTML(item.member.name)} portrait" />
+                  <strong>#${idx + 1} ${escapeHTML(item.member.name)}</strong>
+                </div>
+                <span class="badge badge-green">${item.taughtCount} taught · ${calculateWalletBalance(item.member.id)} cr</span>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+
+          <div class="glass-plane">
+            <h3 style="margin:0 0 14px;font-size:16px;">Peer Exchange Network</h3>
+            <div class="grid-2" style="gap:10px;">
+              ${appState.members
+                .slice(0, 6)
+                .map(
+                  (m) => `
+                <div class="glass-subplane" style="padding:10px 12px;display:flex;align-items:center;gap:10px;">
+                  <img class="photo-mini" src="${escapeHTML(m.photoUrl)}" alt="${escapeHTML(m.name)} portrait" />
+                  <div style="min-width:0;">
+                    <div style="font-weight:700;font-size:12.5px;">${escapeHTML(m.name)} · ${calculateWalletBalance(m.id)} cr</div>
+                    <div style="font-size:11px;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHTML(m.teachSkills[0])} &rarr; ${escapeHTML(m.wantSkills[0])}</div>
+                  </div>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMarketplace() {
+      const nowMs = Date.now();
+      const member = getCurrentMember();
+      const { search, category, level, sortBy } = appState.marketplaceFilters;
+      const q = search.trim().toLowerCase();
+
+      const filtered = appState.offers
+        .filter((offer) => {
+          const matchesQ =
+            !q ||
+            offer.title.toLowerCase().includes(q) ||
+            offer.mentorName.toLowerCase().includes(q);
+          const matchesCat = category === "All" || offer.category === category;
+          const matchesLvl = level === "All" || offer.level === level;
+          return matchesQ && matchesCat && matchesLvl;
+        })
+        .sort((a, b) => {
+          const rA = getOfferAverageRating(a.id).average ?? -1;
+          const rB = getOfferAverageRating(b.id).average ?? -1;
+          if (sortBy === "cost_asc") return a.creditCost - b.creditCost;
+          if (sortBy === "cost_desc") return b.creditCost - a.creditCost;
+          if (sortBy === "rating_asc") return rA - rB;
+          return rB - rA;
+        });
+
+      return `
+        <div class="glass-plane" style="margin-bottom:24px;">
+          <div class="section-head">
+            <div>
+              <h2 class="section-h2">Skill Marketplace</h2>
+              <p class="section-p">Showing ${filtered.length} of ${appState.offers.length} peer skill offers · Your balance: <strong>${calculateWalletBalance(member.id)} cr</strong></p>
+            </div>
+          </div>
+
+          <div class="filter-grid">
+            <input
+              type="text"
+              placeholder="Search by skill title or mentor name..."
+              value="${escapeHTML(search)}"
+              oninput="updateMarketplaceFilter('search', this.value)"
+            />
+            <select onchange="updateMarketplaceFilter('category', this.value)">
+              <option value="All" ${category === "All" ? "selected" : ""}>All Categories</option>
+              ${CATEGORIES.map((c) => `<option value="${escapeHTML(c)}" ${category === c ? "selected" : ""}>${escapeHTML(c)}</option>`).join("")}
+            </select>
+            <select onchange="updateMarketplaceFilter('level', this.value)">
+              <option value="All" ${level === "All" ? "selected" : ""}>All Levels</option>
+              ${LEVELS.map((l) => `<option value="${escapeHTML(l)}" ${level === l ? "selected" : ""}>${escapeHTML(l)}</option>`).join("")}
+            </select>
+            <select onchange="updateMarketplaceFilter('sortBy', this.value)">
+              <option value="rating_desc" ${sortBy === "rating_desc" ? "selected" : ""}>Rating: High to Low</option>
+              <option value="rating_asc" ${sortBy === "rating_asc" ? "selected" : ""}>Rating: Low to High</option>
+              <option value="cost_asc" ${sortBy === "cost_asc" ? "selected" : ""}>Cost: Low to High</option>
+              <option value="cost_desc" ${sortBy === "cost_desc" ? "selected" : ""}>Cost: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        ${
+          filtered.length === 0
+            ? `<div class="empty-plane">
+                <div style="font-size:15px;font-weight:700;margin-bottom:6px;">No matching skill offers found</div>
+                <div>Try adjusting search text or resetting filters.</div>
+                <button class="btn-secondary" style="margin-top:12px;" onclick="resetMarketplaceFilters()">Reset Filters</button>
+              </div>`
+            : `<div class="grid-3">
+                ${filtered
+                  .map((offer) => {
+                    const mentorObj = getMemberById(offer.mentorId);
+                    const openSlots = getAvailableSlots(offer, nowMs);
+                    const isFullyBooked = openSlots.length === 0;
+                    const isOwn = offer.mentorId === member.id;
+                    const rating = getOfferAverageRating(offer.id);
+
+                    return `
+                      <article class="glass-offer-card">
+                        <div>
+                          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                            <span class="badge badge-blue">${escapeHTML(offer.category)}</span>
+                            <span class="badge badge-violet">${offer.creditCost} Credits · ${escapeHTML(offer.level)}</span>
+                          </div>
+                          <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;">${escapeHTML(offer.title)}</h3>
+                          <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;font-size:12.5px;color:var(--text-secondary);">
+                            <img class="photo-mini" src="${escapeHTML(mentorObj.photoUrl)}" alt="${escapeHTML(offer.mentorName)} portrait" />
+                            <span><strong style="color:var(--text-primary);">${escapeHTML(offer.mentorName)}</strong> · ${offer.durationMinutes} min · <strong>${offer.creditCost} cr</strong></span>
+                          </div>
+                          <p style="margin:0 0 12px;font-size:12.5px;color:var(--text-secondary);">${escapeHTML(offer.description)}</p>
+
+                          <div style="display:flex;align-items:center;gap:10px;font-size:12px;margin-bottom:10px;">
+                            <span style="color:var(--amber);font-weight:700;">${
+                              rating.average !== null ? `${rating.average} / 5 (${rating.count})` : "New (0)"
+                            }</span>
+                            <span>·</span>
+                            ${
+                              isFullyBooked
+                                ? `<span class="badge badge-rose">Fully Booked</span>`
+                                : `<span class="badge badge-green">${openSlots.length} Open Slot${openSlots.length === 1 ? "" : "s"}</span>`
+                            }
+                          </div>
+
+                          ${
+                            !isFullyBooked
+                              ? `<div>${openSlots.slice(0, 3).map((s) => `<span class="slot-chip">${formatDateTime(s.startAt)}</span>`).join("")}</div>`
+                              : ""
+                          }
+                        </div>
+
+                        <div style="padding-top:12px;border-top:1px solid var(--rim-light);">
+                          ${
+                            isOwn
+                              ? `<button class="btn-secondary" style="width:100%;" disabled>Your Own Offer</button>`
+                              : isFullyBooked
+                              ? `<button class="btn-secondary" style="width:100%;" disabled>Fully Booked</button>`
+                              : `<button class="btn-primary" style="width:100%;" onclick="selectOfferForBooking('${escapeHTML(offer.id)}')">Book Session (${offer.creditCost} cr)</button>`
+                          }
+                        </div>
+                      </article>
+                    `;
+                  })
+                  .join("")}
+              </div>`
+        }
+      `;
+    }
+
+    function renderWallet() {
+      const member = getCurrentMember();
+      const s = getWalletSummary(member.id);
+      const entries = appState.ledger
+        .filter((e) => e.memberId === member.id)
+        .sort((a, b) => new Date(b.dateTime) - new Date(a.dateTime));
+
+      return `
+        <div class="grid-4" style="margin-bottom:24px;">
+          <div class="depth-metric">
+            <div class="metric-eyebrow">Available Credits</div>
+            <div class="metric-big-num" style="color:var(--green);">${s.balance} cr</div>
+            ${renderCreditGauge(s.balance, MAX_CREDIT_SCALE, "Balance Bar", "cr")}
+            <div class="metric-note">Starts at 10 + signed ledger sum</div>
+          </div>
+          <div class="depth-metric">
+            <div class="metric-eyebrow">Earned Credits</div>
+            <div class="metric-big-num" style="color:var(--blue);">${s.earned} cr</div>
+            ${renderCreditGauge(s.earned, MAX_CREDIT_SCALE, "Earned Bar", "cr", "var(--blue)")}
+            <div class="metric-note">Recorded only after completion</div>
+          </div>
+          <div class="depth-metric">
+            <div class="metric-eyebrow">Net Spent</div>
+            <div class="metric-big-num" style="color:var(--rose);">${s.spent} cr</div>
+            ${renderCreditGauge(s.spent, MAX_CREDIT_SCALE, "Spent Bar", "cr", "var(--rose)")}
+            <div class="metric-note">Booked ${s.grossBooked} cr · Refunded ${s.refunded} cr</div>
+          </div>
+          <div class="depth-metric">
+            <div class="metric-eyebrow">Pending Credits</div>
+            <div class="metric-big-num" style="color:var(--amber);">${s.pending} cr</div>
+            ${renderCreditGauge(s.pending, MAX_CREDIT_SCALE, "Pending Bar", "cr", "var(--amber)")}
+            <div class="metric-note">Held across active bookings</div>
+          </div>
+        </div>
+
+        <div class="glass-plane">
+          <div class="section-head">
+            <div>
+              <h2 class="section-h2">Transaction Ledger · ${escapeHTML(member.name)}</h2>
+              <p class="section-p">Atomic booking deductions, refunds, and mentor completion earnings</p>
+            </div>
+            <button class="btn-secondary" onclick="exportLedgerCSV()">Export CSV</button>
+          </div>
+
+          ${
+            entries.length === 0
+              ? `<div class="empty-plane">No ledger transactions recorded yet for ${escapeHTML(member.name)}.</div>`
+              : `<div class="table-plane">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Transaction ID</th>
+                        <th>Type</th>
+                        <th>Signed Credits</th>
+                        <th>Date &amp; Time</th>
+                        <th>Booking ID</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${entries
+                        .map((e) => {
+                          const amt = Number(e.amount);
+                          const badge =
+                            e.type === "earning"
+                              ? "badge-green"
+                              : e.type === "refund"
+                              ? "badge-blue"
+                              : "badge-violet";
+                          return `
+                            <tr>
+                              <td style="font-family:monospace;">${escapeHTML(e.id)}</td>
+                              <td><span class="badge ${badge}">${escapeHTML(e.type)}</span></td>
+                              <td style="font-weight:800;color:${amt >= 0 ? "var(--green)" : "var(--rose)"};">${amt >= 0 ? `+${amt}` : amt} cr</td>
+                              <td>${formatDateTime(e.dateTime)}</td>
+                              <td style="font-family:monospace;">${escapeHTML(e.bookingId || "—")}</td>
+                              <td>${escapeHTML(e.description)}</td>
+                            </tr>
+                          `;
+                        })
+                        .join("")}
+                    </tbody>
+                  </table>
+                </div>`
+          }
+        </div>
+      `;
+    }
+
+    function renderBookingModule() {
+      const nowMs = Date.now();
+      const member = getCurrentMember();
+      const balance = calculateWalletBalance(member.id);
+      const activeCount = appState.bookings.filter(
+        (b) => b.learnerId === member.id && b.status === "Booked"
+      ).length;
+      const selectedOffer =
+        appState.offers.find((o) => o.id === appState.marketplaceFilters.selectedOfferId) ||
+        appState.offers[0];
+      const openSlots = selectedOffer ? getAvailableSlots(selectedOffer, nowMs) : [];
+      const confirmData = appState.lastBookingConfirmation;
+
+      return `
+        <div class="grid-2">
+          <div class="glass-plane">
+            <h2 class="section-h2" style="margin-bottom:4px;">Book a Session</h2>
+            <p class="section-p" style="margin-bottom:18px;">Select an available slot over the next 7 days</p>
+
+            <form onsubmit="handleBookingSubmit(event)">
+              <div style="margin-bottom:14px;">
+                <label for="bookingOfferSelect" style="display:block;font-size:12px;font-weight:700;color:var(--text-secondary);margin-bottom:6px;">Skill Offer</label>
+                <select id="bookingOfferSelect" style="width:100%;" onchange="onBookingOfferChange(this.value)">
+                  ${appState.offers
+                    .map(
+                      (o) =>
+                        `<option value="${escapeHTML(o.id)}" ${
+                          selectedOffer && o.id === selectedOffer.id ? "selected" : ""
+                        }>${escapeHTML(o.title)} — ${escapeHTML(o.mentorName)} (${o.creditCost} cr, ${o.durationMinutes}m)</option>`
+                    )
+                    .join("")}
+                </select>
+              </div>
+
+              ${
+                selectedOffer
+                  ? `<div class="glass-subplane" style="margin-bottom:14px;">
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <strong>${escapeHTML(selectedOffer.title)}</strong>
+                        <span class="badge badge-violet">${selectedOffer.creditCost} Credits · ${selectedOffer.durationMinutes} min</span>
+                      </div>
+                      <p style="margin:6px 0 0;font-size:12.5px;color:var(--text-secondary);">${escapeHTML(selectedOffer.description)}</p>
+                    </div>`
+                  : ""
+              }
+
+              <div style="margin-bottom:18px;">
+                <label for="bookingSlotSelect" style="display:block;font-size:12px;font-weight:700;color:var(--text-secondary);margin-bottom:6px;">Available Slot (Next 7 Days)</label>
+                ${
+                  openSlots.length === 0
+                    ? `<div class="badge badge-rose" style="padding:8px 12px;">No open slots remaining for this offer</div>`
+                    : `<select id="bookingSlotSelect" style="width:100%;">
+                        ${openSlots
+                          .map(
+                            (s) =>
+                              `<option value="${escapeHTML(s.id)}">${formatDateTime(s.startAt)} &rarr; ${formatTime(s.endAt)}</option>`
+                          )
+                          .join("")}
+                      </select>`
+                }
+              </div>
+
+              <button type="submit" class="btn-primary" style="width:100%;" ${openSlots.length === 0 ? "disabled" : ""}>
+                Confirm Booking (${selectedOffer ? selectedOffer.creditCost : 0} Credits)
+              </button>
+            </form>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="glass-plane">
+              <h3 style="margin:0 0 10px;font-size:16px;">Booking Confirmation</h3>
+              ${
+                confirmData
+                  ? `<div class="glass-subplane" style="border-color:var(--green);">
+                      <span class="badge badge-green" style="margin-bottom:8px;">Confirmed · ${escapeHTML(confirmData.id)}</span>
+                      <div style="font-weight:800;font-size:15px;">${escapeHTML(confirmData.skillTitle)}</div>
+                      <div style="font-size:12.5px;color:var(--text-secondary);margin-top:4px;">Mentor: ${escapeHTML(confirmData.mentorName)}</div>
+                      <div style="font-size:12.5px;color:var(--text-secondary);">Time: ${formatDateTime(confirmData.startAt)} &rarr; ${formatTime(confirmData.endAt)}</div>
+                      <div style="font-size:12.5px;color:var(--green);font-weight:700;margin-top:6px;">Credits Deducted: ${confirmData.creditCost} cr</div>
+                    </div>`
+                  : `<div class="empty-plane" style="padding:22px;">Book a slot to generate a unique confirmation receipt.</div>`
+              }
+            </div>
+
+            <div class="glass-plane">
+              <h3 style="margin:0 0 10px;font-size:16px;">Live Guardrails for ${escapeHTML(member.name)}</h3>
+              ${renderCreditGauge(balance, MAX_CREDIT_SCALE, "Current Credits", "cr")}
+              <div style="margin-top:12px;font-size:12.5px;color:var(--text-secondary);line-height:1.7;">
+                <div>Active bookings: <strong>${activeCount} / ${MAX_ACTIVE_BOOKINGS}</strong></div>
+                <div>Overlapping times, past/taken slots &amp; self-bookings are blocked atomically.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMySessions() {
+      const nowMs = Date.now();
+      const member = getCurrentMember();
+      const myBookings = appState.bookings.filter((b) => b.learnerId === member.id);
+      const activeUpcoming = myBookings.filter((b) => b.status === "Booked");
+
+      return `
+        <div class="glass-plane" style="margin-bottom:24px;">
+          <div class="section-head">
+            <div>
+              <h2 class="section-h2">My Learning Sessions · ${escapeHTML(member.name)}</h2>
+              <p class="section-p">2-hour rule: &ge;2h before start = 100% refund; &lt;2h before start = 50% rounded down</p>
+            </div>
+          </div>
+
+          ${
+            myBookings.length === 0
+              ? `<div class="empty-plane">No sessions found for ${escapeHTML(member.name)}. <button class="btn-primary" style="margin-left:8px;" onclick="navigateTo('marketplace')">Browse Offers</button></div>`
+              : `<div class="table-plane">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Booking ID</th>
+                        <th>Skill</th>
+                        <th>Mentor</th>
+                        <th>Date &amp; Window</th>
+                        <th>Duration</th>
+                        <th>Credits</th>
+                        <th>Status</th>
+                        <th>Actions / Rating</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${myBookings
+                        .map((b) => {
+                          const hoursLeft = (new Date(b.startAt).getTime() - nowMs) / HOUR_MS;
+                          const estRefund = hoursLeft >= 2 ? b.creditCost : Math.floor(b.creditCost / 2);
+                          const statusBadge =
+                            b.status === "Completed"
+                              ? "badge-green"
+                              : b.status === "Cancelled"
+                              ? "badge-rose"
+                              : "badge-amber";
+
+                          let actionCell = `<span style="color:var(--text-muted);">—</span>`;
+                          if (b.status === "Booked") {
+                            actionCell = `<button class="btn-danger" onclick="cancelSession('${escapeHTML(b.id)}')">Cancel (Refund ${estRefund} cr)</button>`;
+                          } else if (b.status === "Completed") {
+                            if (b.rating !== null) {
+                              actionCell = `<span class="badge badge-amber">Rated ${b.rating} / 5</span>`;
+                            } else {
+                              const draft = Number(appState.draftRatings[b.id] || 5);
+                              actionCell = `
+                                <div class="star-row">
+                                  ${[1, 2, 3, 4, 5]
+                                    .map(
+                                      (s) =>
+                                        `<button type="button" class="star-btn ${s <= draft ? "active" : ""}" onclick="setDraftRating('${escapeHTML(b.id)}', ${s})" aria-label="Rate ${s} stars">&#9733;</button>`
+                                    )
+                                    .join("")}
+                                  <button class="btn-success" onclick="submitRating('${escapeHTML(b.id)}', appState.draftRatings['${escapeHTML(b.id)}'] || 5)">Submit</button>
+                                </div>
+                              `;
+                            }
+                          }
+
+                          return `
+                            <tr>
+                              <td style="font-family:monospace;font-weight:700;">${escapeHTML(b.id)}</td>
+                              <td style="font-weight:600;">${escapeHTML(b.skillTitle)}</td>
+                              <td>${escapeHTML(b.mentorName)}</td>
+                              <td>${formatDate(b.startAt)} · ${formatTime(b.startAt)} &ndash; ${formatTime(b.endAt)}</td>
+                              <td>${b.durationMinutes} min</td>
+                              <td style="font-weight:700;">${b.creditCost} cr${
+                                b.status === "Cancelled" ? ` <span style="color:var(--blue);">(ref ${b.refundAmount} cr)</span>` : ""
+                              }</td>
+                              <td><span class="badge ${statusBadge}">${escapeHTML(b.status)}</span></td>
+                              <td>${actionCell}</td>
+                            </tr>
+                          `;
+                        })
+                        .join("")}
+                    </tbody>
+                  </table>
+                </div>`
+          }
+        </div>
+
+        <div class="glass-plane">
+          <h3 style="margin:0 0 12px;font-size:16px;">Upcoming Calendar View</h3>
+          ${
+            activeUpcoming.length === 0
+              ? `<div class="empty-plane" style="padding:20px;">No upcoming booked sessions.</div>`
+              : `<div class="grid-3">
+                  ${activeUpcoming
+                    .sort((a, b) => new Date(a.startAt) - new Date(b.startAt))
+                    .map(
+                      (b) => `
+                    <div class="glass-subplane">
+                      <span class="badge badge-blue" style="margin-bottom:8px;">${formatDate(b.startAt)}</span>
+                      <div style="font-weight:800;">${formatTime(b.startAt)} &ndash; ${formatTime(b.endAt)}</div>
+                      <div style="font-size:13px;margin-top:4px;">${escapeHTML(b.skillTitle)}</div>
+                      <div style="font-size:12px;color:var(--text-secondary);">with ${escapeHTML(b.mentorName)} · ${b.creditCost} cr · ${escapeHTML(b.id)}</div>
+                    </div>
+                  `
+                    )
+                    .join("")}
+                </div>`
+          }
+        </div>
+      `;
+    }
+
+    function renderMentorDesk() {
+      const nowMs = Date.now();
+      const mentor = getCurrentMember();
+      const incoming = appState.bookings
+        .filter((b) => b.mentorId === mentor.id)
+        .sort((a, b) => new Date(a.startAt) - new Date(b.startAt));
+
+      return `
+        <div class="grid-2">
+          <div class="glass-plane">
+            <h2 class="section-h2" style="margin-bottom:4px;">Create Skill Offer</h2>
+            <p class="section-p" style="margin-bottom:18px;">Publish as ${escapeHTML(mentor.name)} · 30 or 60 min · 1&ndash;5 credits</p>
+
+            <form onsubmit="handleCreateOfferSubmit(event)">
+              <div style="margin-bottom:12px;">
+                <label for="offerTitleInput" style="display:block;font-size:12px;font-weight:700;color:var(--text-secondary);margin-bottom:5px;">Skill Title *</label>
+                <input id="offerTitleInput" type="text" placeholder="e.g., Intro to Git & Pull Requests" style="width:100%;" />
+              </div>
+
+              <div class="grid-2" style="margin-bottom:12px;">
+                <div>
+                  <label for="offerCategoryInput" style="display:block;font-size:12px;font-weight:700;color:var(--text-secondary);margin-bottom:5px;">Category *</label>
+                  <select id="offerCategoryInput" style="width:100%;">
+                    ${CATEGORIES.map((c) => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("")}
+                  </select>
+                </div>
+                <div>
+                  <label for="offerLevelInput" style="display:block;font-size:12px;font-weight:700;color:var(--text-secondary);margin-bottom:5px;">Skill Level *</label>
+                  <select id="offerLevelInput" style="width:100%;">
+                    ${LEVELS.map((l) => `<option value="${escapeHTML(l)}">${escapeHTML(l)}</option>`).join("")}
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid-2" style="margin-bottom:12px;">
+                <div>
+                  <label for="offerDurationInput" style="display:block;font-size:12px;font-weight:700;color:var(--text-secondary);margin-bottom:5px;">Duration *</label>
+                  <select id="offerDurationInput" style="width:100%;">
+                    <option value="30">30 minutes</option>
+                    <option value="60">60 minutes</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="offerCostInput" style="display:block;font-size:12px;font-weight:700;color:var(--text-secondary);margin-bottom:5px;">Credit Cost (1&ndash;5) *</label>
+                  <input id="offerCostInput" type="number" min="1" max="5" value="2" style="width:100%;" />
+                </div>
+              </div>
+
+              <div style="margin-bottom:12px;">
+                <label for="offerDescInput" style="display:block;font-size:12px;font-weight:700;color:var(--text-secondary);margin-bottom:5px;">Description *</label>
+                <textarea id="offerDescInput" rows="2" placeholder="Describe what learners will practice..." style="width:100%;resize:vertical;"></textarea>
+              </div>
+
+              <div style="margin-bottom:16px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <label style="font-size:12px;font-weight:700;color:var(--text-secondary);">Time Slots (Next 7 Days, &ge;1 required) *</label>
+                  <button type="button" class="btn-secondary" style="padding:5px 10px;font-size:11.5px;" onclick="addMentorSlotRow()">+ Add Slot</button>
+                </div>
+                <div id="mentorSlotRows">
+                  <div class="slot-row">
+                    <input type="datetime-local" class="mentor-slot-input" />
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-primary" style="width:100%;">Publish Offer</button>
+            </form>
+          </div>
+
+          <div class="glass-plane">
+            <h2 class="section-h2" style="margin-bottom:4px;">Incoming Bookings · ${escapeHTML(mentor.name)}</h2>
+            <p class="section-p" style="margin-bottom:14px;">Sorted chronologically by start time · Complete only after start time</p>
+
+            ${
+              incoming.length === 0
+                ? `<div class="empty-plane">No bookings on ${escapeHTML(mentor.name)}'s offers yet.</div>`
+                : `<div class="table-plane">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Booking ID</th>
+                          <th>Learner</th>
+                          <th>Skill</th>
+                          <th>Start Time</th>
+                          <th>Cost</th>
+                          <th>Status</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${incoming
+                          .map((b) => {
+                            const badge =
+                              b.status === "Completed"
+                                ? "badge-green"
+                                : b.status === "Cancelled"
+                                ? "badge-rose"
+                                : "badge-amber";
+                            return `
+                              <tr>
+                                <td style="font-family:monospace;font-weight:700;">${escapeHTML(b.id)}</td>
+                                <td>${escapeHTML(b.learnerName || getMemberById(b.learnerId).name)}</td>
+                                <td>${escapeHTML(b.skillTitle)}</td>
+                                <td>${formatDateTime(b.startAt)}</td>
+                                <td style="font-weight:700;">${b.creditCost} cr</td>
+                                <td><span class="badge ${badge}">${escapeHTML(b.status)}</span></td>
+                                <td>
+                                  ${
+                                    b.status === "Booked"
+                                      ? `<button class="btn-success" onclick="completeSession('${escapeHTML(b.id)}')">Mark Completed</button>`
+                                      : `<span style="color:var(--text-muted);">—</span>`
+                                  }
+                                </td>
+                              </tr>
+                            `;
+                          })
+                          .join("")}
+                      </tbody>
+                    </table>
+                  </div>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCanvas() {
+      const el = document.getElementById("glassCanvas");
+      if (!el) return;
+      switch (appState.activeRoute) {
+        case "marketplace":
+          el.innerHTML = renderMarketplace();
+          break;
+        case "wallet":
+          el.innerHTML = renderWallet();
+          break;
+        case "booking":
+          el.innerHTML = renderBookingModule();
+          break;
+        case "sessions":
+          el.innerHTML = renderMySessions();
+          break;
+        case "mentor":
+          el.innerHTML = renderMentorDesk();
+          break;
+        case "dashboard":
+        default:
+          el.innerHTML = renderDashboard();
+          break;
+      }
+    }
+
+    function renderAll() {
+      syncChrome();
+      renderCanvas();
+    }
+
+    /* ---------------------------------------------------------------------
+       FORM & CONTROL HANDLERS
+    --------------------------------------------------------------------- */
+    function updateMarketplaceFilter(key, value) {
+      appState.marketplaceFilters[key] = value;
+      saveState();
+      renderCanvas();
+    }
+
+    function resetMarketplaceFilters() {
+      appState.marketplaceFilters.search = "";
+      appState.marketplaceFilters.category = "All";
+      appState.marketplaceFilters.level = "All";
+      appState.marketplaceFilters.sortBy = "rating_desc";
+      saveState();
+      renderCanvas();
+    }
+
+    function selectOfferForBooking(offerId) {
+      appState.marketplaceFilters.selectedOfferId = offerId;
+      appState.activeRoute = "booking";
+      saveState();
+      renderAll();
+    }
+
+    function onBookingOfferChange(offerId) {
+      appState.marketplaceFilters.selectedOfferId = offerId;
+      saveState();
+      renderCanvas();
+    }
+
+    function handleBookingSubmit(event) {
+      event.preventDefault();
+      const offerId = document.getElementById("bookingOfferSelect")?.value || "";
+      const slotId = document.getElementById("bookingSlotSelect")?.value || "";
+      if (!slotId) {
+        showToast("This time slot is no longer available.", "error");
+        return;
+      }
+      bookSession(offerId, slotId);
+    }
+
+    function setDraftRating(bookingId, score) {
+      appState.draftRatings[bookingId] = score;
+      renderCanvas();
+    }
+
+    function addMentorSlotRow() {
+      const container = document.getElementById("mentorSlotRows");
+      if (!container) return;
+      const row = document.createElement("div");
+      row.className = "slot-row";
+      row.innerHTML = `
+        <input type="datetime-local" class="mentor-slot-input" />
+        <button type="button" class="btn-danger" onclick="this.parentElement.remove()" aria-label="Remove slot">&times;</button>
+      `;
+      container.appendChild(row);
+    }
+
+    function handleCreateOfferSubmit(event) {
+      event.preventDefault();
+      const slotInputs = Array.from(document.querySelectorAll(".mentor-slot-input")).map((el) => el.value);
+      createOffer({
+        title: document.getElementById("offerTitleInput")?.value,
+        category: document.getElementById("offerCategoryInput")?.value,
+        level: document.getElementById("offerLevelInput")?.value,
+        durationMinutes: document.getElementById("offerDurationInput")?.value,
+        creditCost: document.getElementById("offerCostInput")?.value,
+        description: document.getElementById("offerDescInput")?.value,
+        slotInputs
+      });
+    }
+
+    // Boot
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>
